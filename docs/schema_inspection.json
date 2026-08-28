@@ -1,0 +1,1691 @@
+{
+  "business_documents.csv": {
+    "file": "business_documents.csv",
+    "size_bytes": 2933,
+    "row_count": 30,
+    "column_count": 5,
+    "columns": [
+      "document_id",
+      "document_date",
+      "event_type",
+      "region",
+      "document_text"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "document_id": "DOC001",
+        "document_date": "2026-08-15",
+        "event_type": "EVT001",
+        "region": "North",
+        "document_text": "Regional performance note indicates stable demand despite recent operational concern."
+      },
+      {
+        "document_id": "DOC002",
+        "document_date": "2026-09-04",
+        "event_type": "EVT002",
+        "region": "South",
+        "document_text": "Campaign review: the South Quick Service Mobile App campaign is generating stronger-than-usual order activity."
+      },
+      {
+        "document_id": "DOC003",
+        "document_date": "2026-11-06",
+        "event_type": "EVT003",
+        "region": "West",
+        "document_text": "Premium Dining promotion launched with heavier discounting and a focus on volume."
+      }
+    ],
+    "column_profiles": {
+      "document_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 30,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 30,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "DOC001": 1,
+          "DOC002": 1,
+          "DOC029": 1,
+          "DOC028": 1,
+          "DOC027": 1,
+          "DOC026": 1,
+          "DOC025": 1,
+          "DOC024": 1,
+          "DOC023": 1,
+          "DOC022": 1,
+          "DOC021": 1,
+          "DOC020": 1,
+          "DOC019": 1,
+          "DOC018": 1,
+          "DOC017": 1,
+          "DOC016": 1,
+          "DOC015": 1,
+          "DOC014": 1,
+          "DOC013": 1,
+          "DOC012": 1,
+          "DOC011": 1,
+          "DOC010": 1,
+          "DOC009": 1,
+          "DOC008": 1,
+          "DOC007": 1,
+          "DOC006": 1,
+          "DOC005": 1,
+          "DOC004": 1,
+          "DOC003": 1,
+          "DOC030": 1
+        }
+      },
+      "document_date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 30,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 30,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "2026-08-15": 1,
+          "2026-09-04": 1,
+          "2026-10-18": 1,
+          "2025-04-22": 1,
+          "2025-07-23": 1,
+          "2025-12-10": 1,
+          "2026-02-03": 1,
+          "2026-03-21": 1,
+          "2026-02-16": 1,
+          "2026-09-27": 1,
+          "2026-05-13": 1,
+          "2025-02-05": 1,
+          "2025-03-21": 1,
+          "2026-07-18": 1,
+          "2025-05-13": 1,
+          "2026-11-04": 1,
+          "2026-12-17": 1,
+          "2026-12-07": 1,
+          "2026-10-08": 1,
+          "2025-07-26": 1,
+          "2026-02-18": 1,
+          "2025-02-20": 1,
+          "2025-09-24": 1,
+          "2026-05-26": 1,
+          "2026-12-03": 1,
+          "2026-12-13": 1,
+          "2026-09-23": 1,
+          "2026-07-08": 1,
+          "2026-11-06": 1,
+          "2026-02-20": 1
+        },
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 30
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-02-05 00:00:00",
+          "max": "2026-12-17 00:00:00"
+        }
+      },
+      "event_type": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 30,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 30,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "EVT001": 1,
+          "EVT002": 1,
+          "INFO029": 1,
+          "INFO028": 1,
+          "INFO027": 1,
+          "INFO026": 1,
+          "INFO025": 1,
+          "INFO024": 1,
+          "INFO023": 1,
+          "INFO022": 1,
+          "INFO021": 1,
+          "INFO020": 1,
+          "INFO019": 1,
+          "INFO018": 1,
+          "INFO017": 1,
+          "INFO016": 1,
+          "INFO015": 1,
+          "INFO014": 1,
+          "INFO013": 1,
+          "INFO012": 1,
+          "INFO011": 1,
+          "INFO010": 1,
+          "INFO009": 1,
+          "INFO008": 1,
+          "EVT007": 1,
+          "EVT006": 1,
+          "EVT005": 1,
+          "EVT004": 1,
+          "EVT003": 1,
+          "INFO030": 1
+        }
+      },
+      "region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 7,
+        "whitespace_padded_count": 4,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "West": 9,
+          "North": 6,
+          "South": 6,
+          "East": 5,
+          " West ": 2,
+          " East ": 1,
+          " North ": 1
+        }
+      },
+      "document_text": {
+        "null_count": 2,
+        "null_pct": 6.667,
+        "distinct_count": 11,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 11,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Routine regional business review with no material issue identified.": 7,
+          "Partner operations update covering normal delivery performance.": 6,
+          "Restaurant account review with routine performance observations.": 6,
+          "Marketing planning note for upcoming calendar activity.": 2,
+          "Regional performance note indicates stable demand despite recent operational concern.": 1,
+          "Campaign review: the South Quick Service Mobile App campaign is generating stronger-than-usual order activity.": 1,
+          "Premium Dining promotion launched with heavier discounting and a focus on volume.": 1,
+          "Operations memo notes longer handoff and travel times affecting deliveries in West.": 1,
+          "Regional planning update discusses balancing demand across North and South.": 1,
+          "Restaurant mix review highlights stronger Quick Service demand.": 1,
+          "New restaurant onboarding note for the final month of the year.": 1
+        }
+      }
+    },
+    "candidate_primary_keys": [
+      "document_id",
+      "document_date",
+      "event_type"
+    ]
+  },
+  "calendar.csv": {
+    "file": "calendar.csv",
+    "size_bytes": 16529,
+    "row_count": 730,
+    "column_count": 4,
+    "columns": [
+      "date",
+      "day_of_week",
+      "week_of_month",
+      "festival"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "date": "2025-01-01",
+        "day_of_week": "Wednesday",
+        "week_of_month": "1",
+        "festival": NaN
+      },
+      {
+        "date": "2025-01-02",
+        "day_of_week": "Thursday",
+        "week_of_month": "1",
+        "festival": NaN
+      },
+      {
+        "date": "2025-01-03",
+        "day_of_week": "Friday",
+        "week_of_month": "1",
+        "festival": NaN
+      }
+    ],
+    "column_profiles": {
+      "date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 730,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 730,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-04",
+          "2025-01-05"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 730
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 00:00:00",
+          "max": "2026-12-31 00:00:00"
+        }
+      },
+      "day_of_week": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 7,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 7,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Wednesday": 105,
+          "Thursday": 105,
+          "Friday": 104,
+          "Saturday": 104,
+          "Sunday": 104,
+          "Monday": 104,
+          "Tuesday": 104
+        },
+        "numeric_probe": {
+          "parse_failures": 730,
+          "failure_examples": [
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+            "Monday",
+            "Tuesday"
+          ]
+        }
+      },
+      "week_of_month": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 5,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 5,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "1": 168,
+          "2": 168,
+          "3": 168,
+          "4": 168,
+          "5": 58
+        },
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 2.6986,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "festival": {
+        "null_count": 716,
+        "null_pct": 98.082,
+        "distinct_count": 1,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 1,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "QuickEats Food Festival": 14
+        }
+      }
+    },
+    "candidate_primary_keys": [
+      "date"
+    ]
+  },
+  "customers.csv": {
+    "file": "customers.csv",
+    "size_bytes": 1233945,
+    "row_count": 40000,
+    "column_count": 4,
+    "columns": [
+      "customer_id",
+      "customer_type",
+      "registration_date",
+      "home_region"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "customer_id": "C00001",
+        "customer_type": "Premium",
+        "registration_date": "2026-10-20",
+        "home_region": "West"
+      },
+      {
+        "customer_id": "C00002",
+        "customer_type": "Regular",
+        "registration_date": "2026-11-16",
+        "home_region": "South"
+      },
+      {
+        "customer_id": "C00003",
+        "customer_type": "Premium",
+        "registration_date": "2026-05-09",
+        "home_region": "South"
+      }
+    ],
+    "column_profiles": {
+      "customer_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 40000,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "C00001",
+          "C00002",
+          "C00003",
+          "C00004",
+          "C00005"
+        ]
+      },
+      "customer_type": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 6,
+        "whitespace_padded_count": 40,
+        "distinct_count_casefolded": 3,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Regular": 26009,
+          "Plus": 9994,
+          "Premium": 3957,
+          " Regular ": 26,
+          " Plus ": 10,
+          " Premium ": 4
+        }
+      },
+      "registration_date": {
+        "null_count": 20,
+        "null_pct": 0.05,
+        "distinct_count": 730,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 730,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "2026-10-20",
+          "2026-11-16",
+          "2026-05-09",
+          "2025-11-17",
+          "2025-01-02"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 39980
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 00:00:00",
+          "max": "2026-12-31 00:00:00"
+        }
+      },
+      "home_region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 8,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "south": [
+            [
+              "South",
+              12066
+            ],
+            [
+              "south",
+              16
+            ]
+          ],
+          "north": [
+            [
+              "North",
+              11927
+            ],
+            [
+              "north",
+              12
+            ]
+          ],
+          "west": [
+            [
+              "West",
+              10033
+            ],
+            [
+              "west",
+              8
+            ]
+          ],
+          "east": [
+            [
+              "East",
+              5934
+            ],
+            [
+              "east",
+              4
+            ]
+          ]
+        },
+        "value_counts": {
+          "South": 12066,
+          "North": 11927,
+          "West": 10033,
+          "East": 5934,
+          "south": 16,
+          "north": 12,
+          "west": 8,
+          "east": 4
+        }
+      }
+    },
+    "candidate_primary_keys": [
+      "customer_id"
+    ]
+  },
+  "delivery_partners.csv": {
+    "file": "delivery_partners.csv",
+    "size_bytes": 159519,
+    "row_count": 4500,
+    "column_count": 4,
+    "columns": [
+      "delivery_partner_id",
+      "region",
+      "join_date",
+      "partner_type"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "delivery_partner_id": "DP00001",
+        "region": "West",
+        "join_date": "2026-11-20",
+        "partner_type": "Full-time"
+      },
+      {
+        "delivery_partner_id": "DP00002",
+        "region": "South",
+        "join_date": "2025-09-02",
+        "partner_type": "Full-time"
+      },
+      {
+        "delivery_partner_id": "DP00003",
+        "region": "North",
+        "join_date": "2026-12-03",
+        "partner_type": "Full-time"
+      }
+    ],
+    "column_profiles": {
+      "delivery_partner_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 4500,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "DP00001",
+          "DP00002",
+          "DP00003",
+          "DP00004",
+          "DP00005"
+        ]
+      },
+      "region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 4,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "South": 1379,
+          "North": 1370,
+          "West": 1079,
+          "East": 672
+        }
+      },
+      "join_date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 729,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 729,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "2026-11-20",
+          "2025-09-02",
+          "2026-12-03",
+          "2025-01-23",
+          "2026-05-10"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 4500
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 00:00:00",
+          "max": "2026-12-31 00:00:00"
+        }
+      },
+      "partner_type": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 3,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 3,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Full-time": 2008,
+          "Part-time": 1562,
+          "Fleet Partner": 930
+        }
+      }
+    },
+    "candidate_primary_keys": [
+      "delivery_partner_id"
+    ]
+  },
+  "marketing_daily.csv": {
+    "file": "marketing_daily.csv",
+    "size_bytes": 1684111,
+    "row_count": 35040,
+    "column_count": 5,
+    "columns": [
+      "date",
+      "region",
+      "restaurant_segment",
+      "channel",
+      "campaign_spend"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "date": "2025-01-01",
+        "region": "North",
+        "restaurant_segment": "Quick Service",
+        "channel": "Mobile App",
+        "campaign_spend": "111.56"
+      },
+      {
+        "date": "2025-01-01",
+        "region": "North",
+        "restaurant_segment": "Quick Service",
+        "channel": "Website",
+        "campaign_spend": "50.0"
+      },
+      {
+        "date": "2025-01-01",
+        "region": "North",
+        "restaurant_segment": "Quick Service",
+        "channel": "Partner Platform",
+        "campaign_spend": "50.0"
+      }
+    ],
+    "column_profiles": {
+      "date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 730,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 730,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "2025-01-01",
+          "2025-01-01",
+          "2025-01-01",
+          "2025-01-01",
+          "2025-01-01"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 35040
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 00:00:00",
+          "max": "2026-12-31 00:00:00"
+        }
+      },
+      "region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 5,
+        "whitespace_padded_count": 15,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "East": 8760,
+          "South": 8756,
+          "North": 8755,
+          "West": 8754,
+          " North ": 15
+        }
+      },
+      "restaurant_segment": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 4,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Quick Service": 8760,
+          "Casual Dining": 8760,
+          "Premium Dining": 8760,
+          "Cloud Kitchen": 8760
+        }
+      },
+      "channel": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 4,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 3,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "mobile app": [
+            [
+              "Mobile App",
+              11674
+            ],
+            [
+              "mobile app",
+              20
+            ]
+          ]
+        },
+        "value_counts": {
+          "Partner Platform": 11677,
+          "Mobile App": 11674,
+          "Website": 11669,
+          "mobile app": 20
+        }
+      },
+      "campaign_spend": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 5402,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "111.56",
+          "50.0",
+          "50.0",
+          "76.16",
+          "52.95"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": -133.14,
+          "max": 377.41,
+          "mean": 58.5417,
+          "negative_count": 15,
+          "zero_count": 0
+        }
+      }
+    },
+    "candidate_primary_keys": []
+  },
+  "order_items.csv": {
+    "file": "order_items.csv",
+    "size_bytes": 25615744,
+    "row_count": 327811,
+    "column_count": 9,
+    "columns": [
+      "order_id",
+      "item_id",
+      "order_item_id",
+      "restaurant_id",
+      "item_name",
+      "food_category",
+      "quantity",
+      "item_price",
+      "item_value"
+    ],
+    "duplicate_full_rows": 40,
+    "head": [
+      {
+        "order_id": "O000184",
+        "item_id": "I00519",
+        "order_item_id": "ITM0000001",
+        "restaurant_id": "R0754",
+        "item_name": "Pizza Special 0519",
+        "food_category": "Pizza",
+        "quantity": "2",
+        "item_price": "159.66",
+        "item_value": "319.32"
+      },
+      {
+        "order_id": "O000184",
+        "item_id": "I04480",
+        "order_item_id": "ITM0000002",
+        "restaurant_id": "R0754",
+        "item_name": "Beverages Special 4480",
+        "food_category": "Beverages",
+        "quantity": "2",
+        "item_price": "169.32",
+        "item_value": "338.64"
+      },
+      {
+        "order_id": "O000208",
+        "item_id": "I03347",
+        "order_item_id": "ITM0000003",
+        "restaurant_id": "R0262",
+        "item_name": "Biryani Special 3347",
+        "food_category": "Biryani",
+        "quantity": "1",
+        "item_price": "137.38",
+        "item_value": "137.38"
+      }
+    ],
+    "column_profiles": {
+      "order_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 180000,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "O000184",
+          "O000184",
+          "O000208",
+          "O000208",
+          "O000208"
+        ]
+      },
+      "item_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 7000,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "I00519",
+          "I04480",
+          "I03347",
+          "I03021",
+          "I03347"
+        ]
+      },
+      "order_item_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 327771,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "ITM0000001",
+          "ITM0000002",
+          "ITM0000003",
+          "ITM0000004",
+          "ITM0000005"
+        ]
+      },
+      "restaurant_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 1500,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 1500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "R0754",
+          "R0754",
+          "R0262",
+          "R0262",
+          "R0262"
+        ]
+      },
+      "item_name": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 7000,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Pizza Special 0519",
+          "Beverages Special 4480",
+          "Biryani Special 3347",
+          "South Indian Special 3021",
+          "Biryani Special 3347"
+        ]
+      },
+      "food_category": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 19,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 10,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "chinese": [
+            [
+              "Chinese",
+              34462
+            ],
+            [
+              "chinese",
+              5
+            ]
+          ],
+          "beverages": [
+            [
+              "Beverages",
+              34293
+            ],
+            [
+              "beverages",
+              5
+            ]
+          ],
+          "pizza": [
+            [
+              "Pizza",
+              33775
+            ],
+            [
+              "pizza",
+              7
+            ]
+          ],
+          "biryani": [
+            [
+              "Biryani",
+              33474
+            ],
+            [
+              "biryani",
+              9
+            ]
+          ],
+          "south indian": [
+            [
+              "South Indian",
+              32693
+            ],
+            [
+              "south indian",
+              2
+            ]
+          ],
+          "snacks": [
+            [
+              "Snacks",
+              32615
+            ],
+            [
+              "snacks",
+              3
+            ]
+          ],
+          "burger": [
+            [
+              "Burger",
+              32197
+            ],
+            [
+              "burger",
+              2
+            ]
+          ],
+          "desserts": [
+            [
+              "Desserts",
+              30447
+            ],
+            [
+              "desserts",
+              4
+            ]
+          ],
+          "healthy": [
+            [
+              "Healthy",
+              29936
+            ],
+            [
+              "healthy",
+              3
+            ]
+          ]
+        },
+        "value_counts": {
+          "Chinese": 34462,
+          "Beverages": 34293,
+          "North Indian": 33879,
+          "Pizza": 33775,
+          "Biryani": 33474,
+          "South Indian": 32693,
+          "Snacks": 32615,
+          "Burger": 32197,
+          "Desserts": 30447,
+          "Healthy": 29936,
+          "biryani": 9,
+          "pizza": 7,
+          "beverages": 5,
+          "chinese": 5,
+          "desserts": 4,
+          "snacks": 3,
+          "healthy": 3,
+          "burger": 2,
+          "south indian": 2
+        }
+      },
+      "quantity": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 4,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "1": 245919,
+          "2": 65553,
+          "3": 16319,
+          "0": 20
+        },
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 1.2995,
+          "negative_count": 0,
+          "zero_count": 20
+        }
+      },
+      "item_price": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 59315,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "159.66",
+          "169.32",
+          "137.38",
+          "97.46",
+          "124.46"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": -5.0,
+          "max": 2543.72,
+          "mean": 199.4814,
+          "negative_count": 20,
+          "zero_count": 0
+        }
+      },
+      "item_value": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 60629,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "319.32",
+          "338.64",
+          "137.38",
+          "97.46",
+          "124.46"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 50.0,
+          "max": 2543.72,
+          "mean": 230.2005,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      }
+    },
+    "candidate_primary_keys": []
+  },
+  "orders.csv": {
+    "file": "orders.csv",
+    "size_bytes": 20645766,
+    "row_count": 180120,
+    "column_count": 15,
+    "columns": [
+      "order_id",
+      "order_datetime",
+      "customer_id",
+      "restaurant_id",
+      "delivery_partner_id",
+      "region",
+      "channel",
+      "order_status",
+      "order_value",
+      "discount_amount",
+      "delivery_fee",
+      "platform_fee",
+      "payment_method",
+      "estimated_delivery_minutes",
+      "actual_delivery_minutes"
+    ],
+    "duplicate_full_rows": 120,
+    "head": [
+      {
+        "order_id": "O000184",
+        "order_datetime": "2025-01-01 07:01:09",
+        "customer_id": "C20143",
+        "restaurant_id": "R0754",
+        "delivery_partner_id": "DP00033",
+        "region": "South",
+        "channel": "Mobile App",
+        "order_status": "Delivered",
+        "order_value": "657.17",
+        "discount_amount": "112.64",
+        "delivery_fee": "54.01",
+        "platform_fee": "43.03",
+        "payment_method": "UPI",
+        "estimated_delivery_minutes": "30",
+        "actual_delivery_minutes": "33.0"
+      },
+      {
+        "order_id": "O000208",
+        "order_datetime": "2025-01-01 07:08:39",
+        "customer_id": "C17756",
+        "restaurant_id": "R0262",
+        "delivery_partner_id": "DP03905",
+        "region": "North",
+        "channel": "Mobile App",
+        "order_status": "Delivered",
+        "order_value": "380.75",
+        "discount_amount": "23.34",
+        "delivery_fee": "38.74",
+        "platform_fee": "22.28",
+        "payment_method": "Wallet",
+        "estimated_delivery_minutes": "25",
+        "actual_delivery_minutes": "42.0"
+      },
+      {
+        "order_id": "O000134",
+        "order_datetime": "2025-01-01 07:24:26",
+        "customer_id": "C16369",
+        "restaurant_id": "R1003",
+        "delivery_partner_id": "DP00664",
+        "region": "North",
+        "channel": "Mobile App",
+        "order_status": "Delivered",
+        "order_value": "338.26",
+        "discount_amount": "70.69",
+        "delivery_fee": "51.21",
+        "platform_fee": "25.16",
+        "payment_method": "UPI",
+        "estimated_delivery_minutes": "26",
+        "actual_delivery_minutes": "61.0"
+      }
+    ],
+    "column_profiles": {
+      "order_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 180000,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "O000184",
+          "O000208",
+          "O000134",
+          "O000126",
+          "O000141"
+        ]
+      },
+      "order_datetime": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 179540,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "2025-01-01 07:01:09",
+          "2025-01-01 07:08:39",
+          "2025-01-01 07:24:26",
+          "2025-01-01 07:26:36",
+          "2025-01-01 07:41:07"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d %H:%M:%S": 180120
+          },
+          "dominant_format": "%Y-%m-%d %H:%M:%S",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 07:01:09",
+          "max": "2026-12-31 23:59:37"
+        }
+      },
+      "customer_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 39545,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "C20143",
+          "C17756",
+          "C16369",
+          "C28042",
+          "C03400"
+        ]
+      },
+      "restaurant_id": {
+        "null_count": 60,
+        "null_pct": 0.033,
+        "distinct_count": 1500,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 1500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "R0754",
+          "R0262",
+          "R1003",
+          "R0046",
+          "R1222"
+        ]
+      },
+      "delivery_partner_id": {
+        "null_count": 80,
+        "null_pct": 0.044,
+        "distinct_count": 4500,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "DP00033",
+          "DP03905",
+          "DP00664",
+          "DP00026",
+          "DP03515"
+        ]
+      },
+      "region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 8,
+        "whitespace_padded_count": 60,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "South": 54176,
+          "North": 53731,
+          "West": 45024,
+          "East": 27129,
+          " South ": 20,
+          " North ": 17,
+          " West ": 14,
+          " East ": 9
+        }
+      },
+      "channel": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 3,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 3,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "Mobile App": 99348,
+          "Website": 45041,
+          "Partner Platform": 35731
+        }
+      },
+      "order_status": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 10,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 6,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "delivered": [
+            [
+              "Delivered",
+              157888
+            ],
+            [
+              "delivered",
+              50
+            ]
+          ],
+          "cancelled": [
+            [
+              "Cancelled",
+              10908
+            ],
+            [
+              "cancelled",
+              5
+            ]
+          ],
+          "picked up": [
+            [
+              "Picked Up",
+              5148
+            ],
+            [
+              "picked up",
+              3
+            ]
+          ],
+          "accepted": [
+            [
+              "Accepted",
+              2631
+            ],
+            [
+              "accepted",
+              2
+            ]
+          ]
+        },
+        "value_counts": {
+          "Delivered": 157888,
+          "Cancelled": 10908,
+          "Picked Up": 5148,
+          "Accepted": 2631,
+          "Preparing": 1758,
+          "Placed": 1727,
+          "delivered": 50,
+          "cancelled": 5,
+          "picked up": 3,
+          "accepted": 2
+        }
+      },
+      "order_value": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 62042,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "657.17",
+          "380.75",
+          "338.26",
+          "487.17",
+          "431.3"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 100.0,
+          "max": 2202.5,
+          "mean": 414.8867,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "discount_amount": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 15889,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "112.64",
+          "23.34",
+          "70.69",
+          "54.1",
+          "34.03"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 0.05,
+          "max": 469.77,
+          "mean": 41.4674,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "delivery_fee": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 6597,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "54.01",
+          "38.74",
+          "51.21",
+          "43.74",
+          "25.04"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 15.0,
+          "max": 90.0,
+          "mean": 45.054,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "platform_fee": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 6823,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "43.03",
+          "22.28",
+          "25.16",
+          "34.7",
+          "20.07"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 10.0,
+          "max": 164.25,
+          "mean": 24.9735,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "payment_method": {
+        "null_count": 80,
+        "null_pct": 0.044,
+        "distinct_count": 7,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "card": [
+            [
+              "Card",
+              48634
+            ],
+            [
+              "CARD",
+              16
+            ]
+          ],
+          "cash on delivery": [
+            [
+              "Cash on Delivery",
+              21810
+            ],
+            [
+              "CASH ON DELIVERY",
+              1
+            ]
+          ],
+          "wallet": [
+            [
+              "Wallet",
+              16192
+            ],
+            [
+              "WALLET",
+              9
+            ]
+          ]
+        },
+        "value_counts": {
+          "UPI": 93378,
+          "Card": 48634,
+          "Cash on Delivery": 21810,
+          "Wallet": 16192,
+          "CARD": 16,
+          "WALLET": 9,
+          "CASH ON DELIVERY": 1
+        }
+      },
+      "estimated_delivery_minutes": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 51,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 51,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "30",
+          "25",
+          "26",
+          "32",
+          "21"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 15.0,
+          "max": 65.0,
+          "mean": 34.964,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      },
+      "actual_delivery_minutes": {
+        "null_count": 30,
+        "null_pct": 0.017,
+        "distinct_count": 75,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 75,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "33.0",
+          "42.0",
+          "61.0",
+          "43.0",
+          "30.0"
+        ],
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": 12.0,
+          "max": 89.0,
+          "mean": 41.2209,
+          "negative_count": 0,
+          "zero_count": 0
+        }
+      }
+    },
+    "candidate_primary_keys": []
+  },
+  "restaurants.csv": {
+    "file": "restaurants.csv",
+    "size_bytes": 95781,
+    "row_count": 1500,
+    "column_count": 6,
+    "columns": [
+      "restaurant_id",
+      "restaurant_name",
+      "restaurant_segment",
+      "region",
+      "onboarding_date",
+      "rating"
+    ],
+    "duplicate_full_rows": 0,
+    "head": [
+      {
+        "restaurant_id": "R0001",
+        "restaurant_name": "QuickEats Kitchen 0001",
+        "restaurant_segment": "Cloud Kitchen",
+        "region": "West",
+        "onboarding_date": "2025-08-15",
+        "rating": "4.1"
+      },
+      {
+        "restaurant_id": "R0002",
+        "restaurant_name": "QuickEats Kitchen 0002",
+        "restaurant_segment": "Quick Service",
+        "region": "North",
+        "onboarding_date": "2026-07-09",
+        "rating": "4.2"
+      },
+      {
+        "restaurant_id": "R0003",
+        "restaurant_name": "QuickEats Kitchen 0003",
+        "restaurant_segment": "Quick Service",
+        "region": "North",
+        "onboarding_date": "2025-11-06",
+        "rating": "9.9"
+      }
+    ],
+    "column_profiles": {
+      "restaurant_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 1500,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 1500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "R0001",
+          "R0002",
+          "R0003",
+          "R0004",
+          "R0005"
+        ]
+      },
+      "restaurant_name": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 1500,
+        "whitespace_padded_count": 10,
+        "distinct_count_casefolded": 1500,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "QuickEats Kitchen 0001",
+          "QuickEats Kitchen 0002",
+          "QuickEats Kitchen 0003",
+          "QuickEats Kitchen 0004",
+          "QuickEats Kitchen 0005"
+        ]
+      },
+      "restaurant_segment": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 5,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "quick service": [
+            [
+              "Quick Service",
+              497
+            ],
+            [
+              "quick service",
+              20
+            ]
+          ]
+        },
+        "value_counts": {
+          "Quick Service": 497,
+          "Casual Dining": 441,
+          "Cloud Kitchen": 307,
+          "Premium Dining": 235,
+          "quick service": 20
+        }
+      },
+      "region": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 5,
+        "whitespace_padded_count": 20,
+        "distinct_count_casefolded": 4,
+        "casing_inconsistent": true,
+        "casing_variants": {
+          "west": [
+            [
+              "West",
+              340
+            ],
+            [
+              "west",
+              20
+            ]
+          ]
+        },
+        "value_counts": {
+          "North": 477,
+          "South": 433,
+          "West": 340,
+          "East": 230,
+          " west ": 20
+        }
+      },
+      "onboarding_date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 626,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 626,
+        "casing_inconsistent": false,
+        "sample_values": [
+          "2025-08-15",
+          "2026-07-09",
+          "2025-11-06",
+          "2026-07-12",
+          "2026-02-05"
+        ],
+        "date_probe": {
+          "format_match_counts": {
+            "%Y-%m-%d": 1500
+          },
+          "dominant_format": "%Y-%m-%d",
+          "unparsed_by_dominant_format": 0,
+          "unparsed_examples": [],
+          "min": "2025-01-01 00:00:00",
+          "max": "2026-12-01 00:00:00"
+        }
+      },
+      "rating": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "distinct_count": 28,
+        "whitespace_padded_count": 0,
+        "distinct_count_casefolded": 28,
+        "casing_inconsistent": false,
+        "value_counts": {
+          "4.1": 154,
+          "4.2": 134,
+          "3.9": 133,
+          "4.0": 130,
+          "4.3": 116,
+          "3.8": 111,
+          "4.4": 94,
+          "3.7": 91,
+          "3.6": 78,
+          "4.5": 77,
+          "3.5": 63,
+          "4.6": 59,
+          "4.7": 45,
+          "3.4": 44,
+          "3.3": 36,
+          "4.8": 32,
+          "5.0": 24,
+          "3.2": 22,
+          "4.9": 21,
+          "3.1": 9,
+          "3.0": 9,
+          "9.9": 5,
+          "-1.0": 5,
+          "2.8": 2,
+          "2.9": 2,
+          "2.7": 2,
+          "2.5": 1,
+          "2.6": 1
+        },
+        "numeric_probe": {
+          "parse_failures": 0,
+          "failure_examples": [],
+          "min": -1.0,
+          "max": 9.9,
+          "mean": 4.0474,
+          "negative_count": 5,
+          "zero_count": 0
+        }
+      }
+    },
+    "candidate_primary_keys": [
+      "restaurant_id",
+      "restaurant_name"
+    ]
+  }
+}

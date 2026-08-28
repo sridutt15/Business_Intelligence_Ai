@@ -1,0 +1,2255 @@
+{
+  "generated_from": "real gold marts + real vector store, one assess() call per row",
+  "contract_version": "1.0.0",
+  "sample": {
+    "movements_scored": 79,
+    "dates": [
+      "2025-01-01",
+      "2025-01-26",
+      "2025-02-20",
+      "2025-03-17",
+      "2025-04-11",
+      "2025-05-06",
+      "2025-05-31",
+      "2025-06-25",
+      "2025-07-20",
+      "2025-08-14",
+      "2025-09-08",
+      "2025-10-03",
+      "2025-10-28",
+      "2025-12-17",
+      "2026-01-11",
+      "2026-02-05",
+      "2026-03-02",
+      "2026-03-27",
+      "2026-04-21",
+      "2026-05-16",
+      "2026-06-10",
+      "2026-07-05",
+      "2026-07-30",
+      "2026-08-24",
+      "2026-09-18",
+      "2026-10-13",
+      "2026-11-07",
+      "2026-12-02",
+      "2026-12-27"
+    ],
+    "kpis": [
+      "aov",
+      "cancellation_rate",
+      "gov",
+      "orders_count",
+      "unique_customers"
+    ]
+  },
+  "thresholds": {
+    "high": 0.7,
+    "low": 0.4
+  },
+  "weights": {
+    "statistical_significance": 0.3,
+    "data_completeness": 0.25,
+    "driver_agreement": 0.25,
+    "retrieval_relevance": 0.2
+  },
+  "band_counts": {
+    "HIGH": 2,
+    "MEDIUM": 74,
+    "LOW": 3
+  },
+  "band_fractions": {
+    "HIGH": 0.0253,
+    "MEDIUM": 0.9367,
+    "LOW": 0.038
+  },
+  "component_distributions": {
+    "statistical_significance": {
+      "n": 79,
+      "min": 0.0,
+      "median": 0.3453,
+      "mean": 0.3764,
+      "p90": 0.674,
+      "max": 1.0,
+      "fraction_saturated": 0.0253,
+      "fraction_zero": 0.0127
+    },
+    "data_completeness": {
+      "n": 79,
+      "min": 0.5714,
+      "median": 1.0,
+      "mean": 0.994,
+      "p90": 1.0,
+      "max": 1.0,
+      "fraction_saturated": 0.6203,
+      "fraction_zero": 0.0
+    },
+    "driver_agreement": {
+      "n": 79,
+      "min": 0.0,
+      "median": 0.5,
+      "mean": 0.5443,
+      "p90": 1.0,
+      "max": 1.0,
+      "fraction_saturated": 0.1772,
+      "fraction_zero": 0.0127
+    },
+    "retrieval_relevance": {
+      "n": 79,
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0713,
+      "p90": 0.2031,
+      "max": 0.665,
+      "fraction_saturated": 0.0,
+      "fraction_zero": 0.5443
+    }
+  },
+  "confidence_distribution": {
+    "n": 79,
+    "min": 0.1429,
+    "median": 0.5006,
+    "mean": 0.5116,
+    "p90": 0.6191,
+    "max": 0.8,
+    "fraction_saturated": 0.0,
+    "fraction_zero": 0.0
+  },
+  "weak_component_threshold": 0.5,
+  "weak_components_named_per_assessment": {
+    "n": 79,
+    "min": 1.0,
+    "median": 3.0,
+    "mean": 2.5443,
+    "p90": 3.0,
+    "max": 3.0
+  },
+  "weak_component_frequency": {
+    "statistical_significance": 59,
+    "data_completeness": 0,
+    "driver_agreement": 65,
+    "retrieval_relevance": 77
+  },
+  "unavailable_frequency": {
+    "statistical_significance": 1,
+    "data_completeness": 0,
+    "driver_agreement": 1,
+    "retrieval_relevance": 0
+  },
+  "actions": {
+    "generate_confident": 2,
+    "generate_with_caveats": 74,
+    "abstain": 3
+  },
+  "caps_bound": {
+    "contradiction_policy": 1,
+    "sparse_history_policy": 0
+  },
+  "contradictions_detected": 1,
+  "abstentions": [
+    {
+      "as_of_date": "2025-01-01",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "insufficient_history",
+      "materiality": null,
+      "components": {
+        "statistical_significance": 0.0,
+        "data_completeness": 0.571429,
+        "driver_agreement": 0.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "raw_score": 0.142857,
+      "confidence": 0.142857,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "statistical_significance",
+        "driver_agreement",
+        "retrieval_relevance"
+      ],
+      "caps": [
+        {
+          "policy": "sparse_history_policy",
+          "binding": false
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-02",
+      "kpi": "gov",
+      "cell": "gov @ region=North, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5658140233818566,
+      "components": {
+        "statistical_significance": 0.13297,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.101193
+      },
+      "unavailable": [],
+      "raw_score": 0.393463,
+      "confidence": 0.393463,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-06-10",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.4668005095541282,
+      "components": {
+        "statistical_significance": 0.192246,
+        "data_completeness": 0.996429,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.390114,
+      "confidence": 0.390114,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    }
+  ],
+  "contradiction_examples": [
+    {
+      "as_of_date": "2026-09-18",
+      "kpi": "orders_count",
+      "cell": "orders_count @ total",
+      "movement_status": "ok",
+      "materiality": 0.5972732650414417,
+      "components": {
+        "statistical_significance": 0.763389,
+        "data_completeness": 0.999856,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.51112
+      },
+      "unavailable": [],
+      "raw_score": 0.706205,
+      "confidence": 0.69,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "driver_agreement"
+      ],
+      "caps": [
+        {
+          "policy": "contradiction_policy",
+          "binding": true
+        }
+      ],
+      "contradictions": [
+        {
+          "driver": "marketing_spend",
+          "driver_label": "Marketing / campaign spend",
+          "document_id": "DOC002",
+          "document_date": "2026-09-04",
+          "event_type": "EVT002",
+          "similarity": 0.5111,
+          "matched_terms": [
+            "campaign"
+          ],
+          "measurement": "measured it at +0.74%, at or below the 1% flat floor",
+          "kind": "quantified_flat"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "as_of_date": "2025-01-01",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "insufficient_history",
+      "materiality": null,
+      "components": {
+        "statistical_significance": 0.0,
+        "data_completeness": 0.571429,
+        "driver_agreement": 0.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "raw_score": 0.142857,
+      "confidence": 0.142857,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "statistical_significance",
+        "driver_agreement",
+        "retrieval_relevance"
+      ],
+      "caps": [
+        {
+          "policy": "sparse_history_policy",
+          "binding": false
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-01-26",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6986983755408629,
+      "components": {
+        "statistical_significance": 0.397397,
+        "data_completeness": 0.999489,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.619091,
+      "confidence": 0.619091,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [
+        {
+          "policy": "sparse_history_policy",
+          "binding": false
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-01-26",
+      "kpi": "aov",
+      "cell": "aov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.43172552892904215,
+      "components": {
+        "statistical_significance": 0.281123,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.584337,
+      "confidence": 0.584337,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [
+        {
+          "policy": "sparse_history_policy",
+          "binding": false
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-02-20",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5466716408784478,
+      "components": {
+        "statistical_significance": 0.093343,
+        "data_completeness": 0.999757,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.527942,
+      "confidence": 0.527942,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-02-20",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.5097220828485785,
+      "components": {
+        "statistical_significance": 0.019444,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.505833,
+      "confidence": 0.505833,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-02-20",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.4519447834723619,
+      "components": {
+        "statistical_significance": 0.281934,
+        "data_completeness": 0.999757,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.45952,
+      "confidence": 0.45952,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-03-17",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5686526083416124,
+      "components": {
+        "statistical_significance": 0.137305,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.541192,
+      "confidence": 0.541192,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-03-17",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=West, channel=Website",
+      "movement_status": "ok",
+      "materiality": 0.5228515296483858,
+      "components": {
+        "statistical_significance": 0.55364,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.068703
+      },
+      "unavailable": [],
+      "raw_score": 0.679833,
+      "confidence": 0.679833,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-03-17",
+      "kpi": "gov",
+      "cell": "gov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.5011151156580547,
+      "components": {
+        "statistical_significance": 0.437637,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.063497
+      },
+      "unavailable": [],
+      "raw_score": 0.477324,
+      "confidence": 0.477324,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-04-11",
+      "kpi": "aov",
+      "cell": "aov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.6444170723006215,
+      "components": {
+        "statistical_significance": 0.288834,
+        "data_completeness": 0.999838,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.119033
+      },
+      "unavailable": [],
+      "raw_score": 0.485416,
+      "confidence": 0.485416,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-04-11",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5826469267518402,
+      "components": {
+        "statistical_significance": 1.0,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.8,
+      "confidence": 0.8,
+      "band": "HIGH",
+      "action": "generate_confident",
+      "weak_components": [
+        "retrieval_relevance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-04-11",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.4633747199837005,
+      "components": {
+        "statistical_significance": 0.08358,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.525074,
+      "confidence": 0.525074,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-06",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ total",
+      "movement_status": "ok",
+      "materiality": 0.5939001346710531,
+      "components": {
+        "statistical_significance": 1.0,
+        "data_completeness": 0.99983,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.118492
+      },
+      "unavailable": [],
+      "raw_score": 0.698656,
+      "confidence": 0.698656,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-06",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.4774214933773457,
+      "components": {
+        "statistical_significance": 0.071176,
+        "data_completeness": 0.999861,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.112218
+      },
+      "unavailable": [],
+      "raw_score": 0.418762,
+      "confidence": 0.418762,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-06",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=South, channel=Partner Platform",
+      "movement_status": "ok",
+      "materiality": 0.4205813210839487,
+      "components": {
+        "statistical_significance": 0.444337,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.203112
+      },
+      "unavailable": [],
+      "raw_score": 0.673924,
+      "confidence": 0.673924,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-31",
+      "kpi": "gov",
+      "cell": "gov @ region=West, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5382539834859872,
+      "components": {
+        "statistical_significance": 0.413026,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.457241,
+      "confidence": 0.457241,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-31",
+      "kpi": "gov",
+      "cell": "gov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.48187037198174953,
+      "components": {
+        "statistical_significance": 0.345206,
+        "data_completeness": 0.992857,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.435109,
+      "confidence": 0.435109,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-05-31",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.4774261291402119,
+      "components": {
+        "statistical_significance": 0.383226,
+        "data_completeness": 0.996429,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.105879
+      },
+      "unavailable": [],
+      "raw_score": 0.510251,
+      "confidence": 0.510251,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-06-25",
+      "kpi": "gov",
+      "cell": "gov @ region=East, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.515405237929919,
+      "components": {
+        "statistical_significance": 0.793631,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.613089,
+      "confidence": 0.613089,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-06-25",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=East, channel=Partner Platform",
+      "movement_status": "ok",
+      "materiality": 0.5009620688418326,
+      "components": {
+        "statistical_significance": 0.993106,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.797932,
+      "confidence": 0.797932,
+      "band": "HIGH",
+      "action": "generate_confident",
+      "weak_components": [
+        "retrieval_relevance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-06-25",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=West, channel=Website",
+      "movement_status": "ok",
+      "materiality": 0.4871922516763036,
+      "components": {
+        "statistical_significance": 0.339464,
+        "data_completeness": 0.989286,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.599161,
+      "confidence": 0.599161,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-07-20",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ total",
+      "movement_status": "ok",
+      "materiality": 0.6621433745847407,
+      "components": {
+        "statistical_significance": 0.667652,
+        "data_completeness": 0.999883,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.130102
+      },
+      "unavailable": [],
+      "raw_score": 0.601287,
+      "confidence": 0.601287,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-07-20",
+      "kpi": "orders_count",
+      "cell": "orders_count @ total",
+      "movement_status": "ok",
+      "materiality": 0.6596508499203155,
+      "components": {
+        "statistical_significance": 0.673994,
+        "data_completeness": 0.999883,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.129973
+      },
+      "unavailable": [],
+      "raw_score": 0.603164,
+      "confidence": 0.603164,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-07-20",
+      "kpi": "gov",
+      "cell": "gov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6446707518131733,
+      "components": {
+        "statistical_significance": 0.392533,
+        "data_completeness": 0.999869,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.45106,
+      "confidence": 0.45106,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-08-14",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.7008996277818673,
+      "components": {
+        "statistical_significance": 0.401799,
+        "data_completeness": 0.999859,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.067011
+      },
+      "unavailable": [],
+      "raw_score": 0.508907,
+      "confidence": 0.508907,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-08-14",
+      "kpi": "aov",
+      "cell": "aov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6200556482214735,
+      "components": {
+        "statistical_significance": 0.240111,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.447033,
+      "confidence": 0.447033,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-08-14",
+      "kpi": "gov",
+      "cell": "gov @ region=South, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5401702501632382,
+      "components": {
+        "statistical_significance": 0.409256,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.112674
+      },
+      "unavailable": [],
+      "raw_score": 0.478645,
+      "confidence": 0.478645,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-09-08",
+      "kpi": "gov",
+      "cell": "gov @ region=North, channel=Website",
+      "movement_status": "ok",
+      "materiality": 0.43168725763206406,
+      "components": {
+        "statistical_significance": 0.570426,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.546128,
+      "confidence": 0.546128,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-03",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.6149059425180903,
+      "components": {
+        "statistical_significance": 0.34189,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.477567,
+      "confidence": 0.477567,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-03",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5925897446508415,
+      "components": {
+        "statistical_significance": 0.391529,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.131793
+      },
+      "unavailable": [],
+      "raw_score": 0.518817,
+      "confidence": 0.518817,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-03",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5909883764268853,
+      "components": {
+        "statistical_significance": 0.388326,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.122967
+      },
+      "unavailable": [],
+      "raw_score": 0.516091,
+      "confidence": 0.516091,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-28",
+      "kpi": "gov",
+      "cell": "gov @ region=East, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.7093325017257424,
+      "components": {
+        "statistical_significance": 0.418665,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.5006,
+      "confidence": 0.5006,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-28",
+      "kpi": "gov",
+      "cell": "gov @ total",
+      "movement_status": "ok",
+      "materiality": 0.6907961536943257,
+      "components": {
+        "statistical_significance": 0.381592,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.447811,
+      "confidence": 0.447811,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-10-28",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6748704934239583,
+      "components": {
+        "statistical_significance": 0.349741,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.479922,
+      "confidence": 0.479922,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-12-17",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=South, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.6346709456375357,
+      "components": {
+        "statistical_significance": 0.412199,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.62366,
+      "confidence": 0.62366,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-12-17",
+      "kpi": "gov",
+      "cell": "gov @ region=West, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.6040279076835757,
+      "components": {
+        "statistical_significance": 0.682931,
+        "data_completeness": 0.999731,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.538145,
+      "confidence": 0.538145,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2025-12-17",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=West, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5984380085344772,
+      "components": {
+        "statistical_significance": 0.609574,
+        "data_completeness": 0.999731,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.557805,
+      "confidence": 0.557805,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-01-11",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6512208619398836,
+      "components": {
+        "statistical_significance": 0.302442,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.465733,
+      "confidence": 0.465733,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-01-11",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6422930289076809,
+      "components": {
+        "statistical_significance": 0.296416,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.463925,
+      "confidence": 0.463925,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-01-11",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5806851706648812,
+      "components": {
+        "statistical_significance": 0.554613,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.499717,
+      "confidence": 0.499717,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-02-05",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.6584022259148,
+      "components": {
+        "statistical_significance": 0.316804,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.470041,
+      "confidence": 0.470041,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-02-05",
+      "kpi": "aov",
+      "cell": "aov @ total",
+      "movement_status": "ok",
+      "materiality": 0.5887250579707035,
+      "components": {
+        "statistical_significance": 0.4651,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.129616
+      },
+      "unavailable": [],
+      "raw_score": 0.540453,
+      "confidence": 0.540453,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-02-05",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5743192183204873,
+      "components": {
+        "statistical_significance": 0.148638,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.067115
+      },
+      "unavailable": [],
+      "raw_score": 0.433015,
+      "confidence": 0.433015,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-02",
+      "kpi": "gov",
+      "cell": "gov @ region=North, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5658140233818566,
+      "components": {
+        "statistical_significance": 0.13297,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.101193
+      },
+      "unavailable": [],
+      "raw_score": 0.393463,
+      "confidence": 0.393463,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-02",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.559649553892727,
+      "components": {
+        "statistical_significance": 0.119299,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.050799
+      },
+      "unavailable": [],
+      "raw_score": 0.42095,
+      "confidence": 0.42095,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-02",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5377716070033182,
+      "components": {
+        "statistical_significance": 0.682874,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.09977
+      },
+      "unavailable": [],
+      "raw_score": 0.558149,
+      "confidence": 0.558149,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-27",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.6726484723855269,
+      "components": {
+        "statistical_significance": 0.345297,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.102389
+      },
+      "unavailable": [],
+      "raw_score": 0.499067,
+      "confidence": 0.499067,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-27",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.6642110058437698,
+      "components": {
+        "statistical_significance": 0.328422,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.087237
+      },
+      "unavailable": [],
+      "raw_score": 0.490974,
+      "confidence": 0.490974,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-03-27",
+      "kpi": "gov",
+      "cell": "gov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.6570402338878354,
+      "components": {
+        "statistical_significance": 0.31408,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.113278
+      },
+      "unavailable": [],
+      "raw_score": 0.450213,
+      "confidence": 0.450213,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-04-21",
+      "kpi": "orders_count",
+      "cell": "orders_count @ total",
+      "movement_status": "ok",
+      "materiality": 0.6565645395163469,
+      "components": {
+        "statistical_significance": 0.611799,
+        "data_completeness": 0.999107,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.558316,
+      "confidence": 0.558316,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-04-21",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ total",
+      "movement_status": "ok",
+      "materiality": 0.6432125428365862,
+      "components": {
+        "statistical_significance": 0.60401,
+        "data_completeness": 0.999107,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.55598,
+      "confidence": 0.55598,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-04-21",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6380241666571821,
+      "components": {
+        "statistical_significance": 0.325443,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.430966,
+      "confidence": 0.430966,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-05-16",
+      "kpi": "aov",
+      "cell": "aov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.6584549030302236,
+      "components": {
+        "statistical_significance": 0.31691,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.119033
+      },
+      "unavailable": [],
+      "raw_score": 0.493879,
+      "confidence": 0.493879,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-05-16",
+      "kpi": "gov",
+      "cell": "gov @ region=North, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5295496838648772,
+      "components": {
+        "statistical_significance": 0.500893,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.111996
+      },
+      "unavailable": [],
+      "raw_score": 0.506,
+      "confidence": 0.506,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-05-16",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.5133062519908592,
+      "components": {
+        "statistical_significance": 0.119458,
+        "data_completeness": 0.999745,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.410773,
+      "confidence": 0.410773,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-06-10",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6023167650119521,
+      "components": {
+        "statistical_significance": 0.204634,
+        "data_completeness": 0.996429,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.435497,
+      "confidence": 0.435497,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-06-10",
+      "kpi": "gov",
+      "cell": "gov @ region=West, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5183312498423023,
+      "components": {
+        "statistical_significance": 0.51036,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.181064
+      },
+      "unavailable": [],
+      "raw_score": 0.522654,
+      "confidence": 0.522654,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-06-10",
+      "kpi": "gov",
+      "cell": "gov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.4668005095541282,
+      "components": {
+        "statistical_significance": 0.192246,
+        "data_completeness": 0.996429,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.390114,
+      "confidence": 0.390114,
+      "band": "LOW",
+      "action": "abstain",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-05",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.7354867340381682,
+      "components": {
+        "statistical_significance": 0.57606,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.547818,
+      "confidence": 0.547818,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-05",
+      "kpi": "gov",
+      "cell": "gov @ region=South, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.6245337160019084,
+      "components": {
+        "statistical_significance": 0.391288,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.45072,
+      "confidence": 0.45072,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-05",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.5894545992134883,
+      "components": {
+        "statistical_significance": 0.277413,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.458224,
+      "confidence": 0.458224,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-30",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.523433147870422,
+      "components": {
+        "statistical_significance": 0.332581,
+        "data_completeness": 0.99973,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.474707,
+      "confidence": 0.474707,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-30",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.49174464993756173,
+      "components": {
+        "statistical_significance": 0.319195,
+        "data_completeness": 0.99973,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.470691,
+      "confidence": 0.470691,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-07-30",
+      "kpi": "aov",
+      "cell": "aov @ region=South",
+      "movement_status": "ok",
+      "materiality": 0.4180147144611558,
+      "components": {
+        "statistical_significance": 0.283476,
+        "data_completeness": 0.996306,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.459119,
+      "confidence": 0.459119,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-08-24",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.5102764861288551,
+      "components": {
+        "statistical_significance": 0.056637,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.260545
+      },
+      "unavailable": [],
+      "raw_score": 0.4441,
+      "confidence": 0.4441,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-08-24",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.49296320396356347,
+      "components": {
+        "statistical_significance": 0.050638,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.214692
+      },
+      "unavailable": [],
+      "raw_score": 0.43313,
+      "confidence": 0.43313,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-08-24",
+      "kpi": "gov",
+      "cell": "gov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.4719784092301975,
+      "components": {
+        "statistical_significance": 0.030582,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.37864
+      },
+      "unavailable": [],
+      "raw_score": 0.418236,
+      "confidence": 0.418236,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "driver_agreement",
+        "retrieval_relevance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-09-18",
+      "kpi": "aov",
+      "cell": "aov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6232709182786023,
+      "components": {
+        "statistical_significance": 0.246542,
+        "data_completeness": 0.999736,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.26206
+      },
+      "unavailable": [],
+      "raw_score": 0.501309,
+      "confidence": 0.501309,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-09-18",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=South, channel=Mobile App",
+      "movement_status": "ok",
+      "materiality": 0.5987905109391175,
+      "components": {
+        "statistical_significance": 0.197581,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.664992
+      },
+      "unavailable": [],
+      "raw_score": 0.567273,
+      "confidence": 0.567273,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-09-18",
+      "kpi": "orders_count",
+      "cell": "orders_count @ total",
+      "movement_status": "ok",
+      "materiality": 0.5972732650414417,
+      "components": {
+        "statistical_significance": 0.763389,
+        "data_completeness": 0.999856,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.51112
+      },
+      "unavailable": [],
+      "raw_score": 0.706205,
+      "confidence": 0.69,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "driver_agreement"
+      ],
+      "caps": [
+        {
+          "policy": "contradiction_policy",
+          "binding": true
+        }
+      ],
+      "contradictions": [
+        {
+          "driver": "marketing_spend",
+          "driver_label": "Marketing / campaign spend",
+          "document_id": "DOC002",
+          "document_date": "2026-09-04",
+          "event_type": "EVT002",
+          "similarity": 0.5111,
+          "matched_terms": [
+            "campaign"
+          ],
+          "measurement": "measured it at +0.74%, at or below the 1% flat floor",
+          "kind": "quantified_flat"
+        }
+      ]
+    },
+    {
+      "as_of_date": "2026-10-13",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6191679778358092,
+      "components": {
+        "statistical_significance": 0.238336,
+        "data_completeness": 0.999743,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.027508
+      },
+      "unavailable": [],
+      "raw_score": 0.451938,
+      "confidence": 0.451938,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-10-13",
+      "kpi": "aov",
+      "cell": "aov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.5728776086211373,
+      "components": {
+        "statistical_significance": 0.365956,
+        "data_completeness": 0.999844,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.484748,
+      "confidence": 0.484748,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-10-13",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=South, channel=Website",
+      "movement_status": "ok",
+      "materiality": 0.42185550384578874,
+      "components": {
+        "statistical_significance": 0.192917,
+        "data_completeness": 1.0,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.118186
+      },
+      "unavailable": [],
+      "raw_score": 0.581512,
+      "confidence": 0.581512,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-11-07",
+      "kpi": "aov",
+      "cell": "aov @ region=East",
+      "movement_status": "ok",
+      "materiality": 0.6162888585686219,
+      "components": {
+        "statistical_significance": 0.232578,
+        "data_completeness": 0.996429,
+        "driver_agreement": 1.0,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.56888,
+      "confidence": 0.56888,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-11-07",
+      "kpi": "aov",
+      "cell": "aov @ region=West",
+      "movement_status": "ok",
+      "materiality": 0.41360841674599896,
+      "components": {
+        "statistical_significance": 0.035678,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.300633
+      },
+      "unavailable": [],
+      "raw_score": 0.44583,
+      "confidence": 0.44583,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "statistical_significance",
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-12-02",
+      "kpi": "cancellation_rate",
+      "cell": "cancellation_rate @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.44283487019361345,
+      "components": {
+        "statistical_significance": 0.581882,
+        "data_completeness": 0.999873,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.0
+      },
+      "unavailable": [],
+      "raw_score": 0.549533,
+      "confidence": 0.549533,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-12-27",
+      "kpi": "gov",
+      "cell": "gov @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6526766276732915,
+      "components": {
+        "statistical_significance": 0.526775,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.333333,
+        "retrieval_relevance": 0.081185
+      },
+      "unavailable": [],
+      "raw_score": 0.507603,
+      "confidence": 0.507603,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-12-27",
+      "kpi": "orders_count",
+      "cell": "orders_count @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6505735863738602,
+      "components": {
+        "statistical_significance": 0.472254,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.061688
+      },
+      "unavailable": [],
+      "raw_score": 0.529014,
+      "confidence": 0.529014,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    },
+    {
+      "as_of_date": "2026-12-27",
+      "kpi": "unique_customers",
+      "cell": "unique_customers @ region=North",
+      "movement_status": "ok",
+      "materiality": 0.6463464725962502,
+      "components": {
+        "statistical_significance": 0.481721,
+        "data_completeness": 1.0,
+        "driver_agreement": 0.5,
+        "retrieval_relevance": 0.105317
+      },
+      "unavailable": [],
+      "raw_score": 0.54058,
+      "confidence": 0.54058,
+      "band": "MEDIUM",
+      "action": "generate_with_caveats",
+      "weak_components": [
+        "retrieval_relevance",
+        "statistical_significance",
+        "driver_agreement"
+      ],
+      "caps": [],
+      "contradictions": []
+    }
+  ]
+}

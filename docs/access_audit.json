@@ -1,0 +1,390 @@
+{
+  "generated_from": "real gold marts in data/gold/, one filter_frame call per row",
+  "contract_version": "1.0.0",
+  "marts": {
+    "kpi_daily": {
+      "rows": 66528,
+      "columns": 30
+    },
+    "kpi_marketing": {
+      "rows": 35040,
+      "columns": 9
+    },
+    "kpi_monitor": {
+      "rows": 12410,
+      "columns": 37
+    }
+  },
+  "check_1_declared_identities": [
+    {
+      "target": "gov",
+      "basis": "difference",
+      "inputs": [
+        "total_order_value",
+        "cancelled_order_value"
+      ],
+      "cut": [],
+      "mart": "kpi_daily",
+      "rows_compared": 66528,
+      "rows_exact": 66528,
+      "exact_fraction": 1.0,
+      "min_exact_fraction": 1.0,
+      "max_abs_error": 3.637978807091713e-12,
+      "contract_says": "66528 of 66528 kpi_daily rows exact, max abs error 3.6e-12",
+      "status": "holds"
+    },
+    {
+      "target": "gov",
+      "basis": "difference",
+      "inputs": [
+        "total_order_value",
+        "cancelled_order_value"
+      ],
+      "cut": [],
+      "mart": "kpi_monitor",
+      "rows_compared": 12410,
+      "rows_exact": 12410,
+      "exact_fraction": 1.0,
+      "min_exact_fraction": 1.0,
+      "max_abs_error": 2.9103830456733704e-11,
+      "contract_says": "66528 of 66528 kpi_daily rows exact, max abs error 3.6e-12",
+      "status": "holds"
+    },
+    {
+      "target": "aov",
+      "basis": "ratio",
+      "inputs": [
+        "gov",
+        "orders_count"
+      ],
+      "cut": [],
+      "mart": "kpi_daily",
+      "rows_compared": 64983,
+      "rows_exact": 64983,
+      "exact_fraction": 1.0,
+      "min_exact_fraction": 1.0,
+      "max_abs_error": 0.0,
+      "contract_says": "64983 of 64983 comparable kpi_daily rows exact",
+      "status": "holds"
+    },
+    {
+      "target": "aov",
+      "basis": "ratio",
+      "inputs": [
+        "gov",
+        "orders_count"
+      ],
+      "cut": [],
+      "mart": "kpi_monitor",
+      "rows_compared": 12410,
+      "rows_exact": 12410,
+      "exact_fraction": 1.0,
+      "min_exact_fraction": 1.0,
+      "max_abs_error": 0.0,
+      "contract_says": "64983 of 64983 comparable kpi_daily rows exact",
+      "status": "holds"
+    },
+    {
+      "target": "campaign_spend",
+      "basis": "sum",
+      "inputs": [
+        "campaign_spend_baseline",
+        "campaign_spend_excess"
+      ],
+      "cut": [
+        "campaign_spend_excess"
+      ],
+      "mart": "kpi_marketing",
+      "rows_compared": 35001,
+      "rows_exact": 35001,
+      "exact_fraction": 1.0,
+      "min_exact_fraction": 1.0,
+      "max_abs_error": 0.0,
+      "contract_says": "35001 of 35001 comparable kpi_marketing rows exact; 39 rows have null spend",
+      "status": "holds"
+    },
+    {
+      "target": "campaign_spend",
+      "basis": "baseline_offset_sum",
+      "inputs": [
+        "campaign_spend_excess",
+        "marketing_cells_total"
+      ],
+      "cut": [
+        "campaign_spend_excess"
+      ],
+      "mart": "kpi_monitor",
+      "rows_compared": 12410,
+      "rows_exact": 12293,
+      "exact_fraction": 0.990572,
+      "min_exact_fraction": 0.99,
+      "max_abs_error": 50.000000000000455,
+      "contract_says": "12293 of 12410 kpi_monitor rows exact (99.06%); the 117 exceptions are cells whose spend sits below the 50.0 baseline, where excess is clipped to 0",
+      "status": "holds"
+    }
+  ],
+  "check_2_naive_implementation_leaks": [
+    {
+      "persona": "frontline",
+      "mart": "kpi_daily",
+      "hidden_target": "gov",
+      "recoverable_from": [
+        "total_order_value",
+        "cancelled_order_value"
+      ],
+      "basis": "difference",
+      "rows_recovered": 66528,
+      "severity": "leak"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_monitor",
+      "hidden_target": "gov",
+      "recoverable_from": [
+        "total_order_value",
+        "cancelled_order_value"
+      ],
+      "basis": "difference",
+      "rows_recovered": 12410,
+      "severity": "leak"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_marketing",
+      "hidden_target": "campaign_spend",
+      "recoverable_from": [
+        "campaign_spend_baseline",
+        "campaign_spend_excess"
+      ],
+      "basis": "sum",
+      "rows_recovered": 35001,
+      "severity": "leak"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_monitor",
+      "hidden_target": "campaign_spend",
+      "recoverable_from": [
+        "campaign_spend_excess",
+        "marketing_cells_total"
+      ],
+      "basis": "baseline_offset_sum",
+      "rows_recovered": 12410,
+      "severity": "leak"
+    },
+    {
+      "persona": "regional_manager",
+      "mart": "kpi_marketing",
+      "hidden_target": "campaign_spend",
+      "recoverable_from": [
+        "campaign_spend_baseline",
+        "campaign_spend_excess"
+      ],
+      "basis": "sum",
+      "rows_recovered": 35001,
+      "severity": "leak"
+    },
+    {
+      "persona": "regional_manager",
+      "mart": "kpi_monitor",
+      "hidden_target": "campaign_spend",
+      "recoverable_from": [
+        "campaign_spend_excess",
+        "marketing_cells_total"
+      ],
+      "basis": "baseline_offset_sum",
+      "rows_recovered": 12410,
+      "severity": "leak"
+    }
+  ],
+  "check_3_closure_holds": [
+    {
+      "persona": "executive",
+      "mart": "kpi_daily",
+      "rows": [
+        66528,
+        66528
+      ],
+      "columns_removed": [],
+      "removed_by_closure": {},
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "executive",
+      "mart": "kpi_marketing",
+      "rows": [
+        35040,
+        35040
+      ],
+      "columns_removed": [],
+      "removed_by_closure": {},
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "executive",
+      "mart": "kpi_monitor",
+      "rows": [
+        12410,
+        12410
+      ],
+      "columns_removed": [],
+      "removed_by_closure": {},
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "regional_manager",
+      "mart": "kpi_daily",
+      "rows": [
+        66528,
+        18222
+      ],
+      "columns_removed": [
+        "discount_amount",
+        "platform_fee"
+      ],
+      "removed_by_closure": {},
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "regional_manager",
+      "mart": "kpi_marketing",
+      "rows": [
+        35040,
+        8760
+      ],
+      "columns_removed": [
+        "campaign_spend",
+        "campaign_spend_excess"
+      ],
+      "removed_by_closure": {
+        "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)"
+      },
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "regional_manager",
+      "mart": "kpi_monitor",
+      "rows": [
+        12410,
+        2920
+      ],
+      "columns_removed": [
+        "discount_amount",
+        "platform_fee",
+        "campaign_spend",
+        "campaign_spend_excess"
+      ],
+      "removed_by_closure": {
+        "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)"
+      },
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_daily",
+      "rows": [
+        66528,
+        5252
+      ],
+      "columns_removed": [
+        "total_order_value",
+        "gov",
+        "discount_amount",
+        "platform_fee",
+        "cancelled_order_value",
+        "aov"
+      ],
+      "removed_by_closure": {
+        "total_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)",
+        "cancelled_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)"
+      },
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_marketing",
+      "rows": [
+        35040,
+        2190
+      ],
+      "columns_removed": [
+        "campaign_spend",
+        "campaign_spend_excess"
+      ],
+      "removed_by_closure": {
+        "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)"
+      },
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    },
+    {
+      "persona": "frontline",
+      "mart": "kpi_monitor",
+      "rows": [
+        12410,
+        0
+      ],
+      "columns_removed": [
+        "total_order_value",
+        "gov",
+        "discount_amount",
+        "platform_fee",
+        "cancelled_order_value",
+        "aov",
+        "campaign_spend",
+        "campaign_spend_excess"
+      ],
+      "removed_by_closure": {
+        "total_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)",
+        "cancelled_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)",
+        "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)"
+      },
+      "denied_columns_still_present": [],
+      "open_reconstruction_paths": [],
+      "status": "closed"
+    }
+  ],
+  "check_4_row_scope_is_a_mask": {
+    "region": "North",
+    "executive_gov_for_region": 20957270.16,
+    "regional_manager_gov": 20957270.16,
+    "abs_difference": 0.0,
+    "rows_executive_for_region": 18222,
+    "rows_regional_manager": 18222,
+    "status": "identical"
+  },
+  "denied_columns_by_persona": {
+    "executive": {},
+    "frontline": {
+      "aov": "personas.frontline.hidden_kpis",
+      "campaign_spend": "personas.frontline.hidden_columns",
+      "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)",
+      "cancelled_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)",
+      "discount_amount": "personas.frontline.hidden_columns",
+      "gov": "personas.frontline.hidden_kpis",
+      "platform_fee": "personas.frontline.hidden_columns",
+      "total_order_value": "reconstructs gov (difference of total_order_value, cancelled_order_value)"
+    },
+    "regional_manager": {
+      "campaign_spend": "personas.regional_manager.hidden_columns",
+      "campaign_spend_excess": "reconstructs campaign_spend (sum of campaign_spend_baseline, campaign_spend_excess)",
+      "discount_amount": "personas.regional_manager.hidden_columns",
+      "platform_fee": "personas.regional_manager.hidden_columns"
+    }
+  }
+}

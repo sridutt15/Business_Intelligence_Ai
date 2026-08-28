@@ -1,0 +1,50 @@
+# RootLens AI — dependencies
+# Install:  py -3 -m pip install -r requirements.txt
+#
+# Pinned to the minor version that Phase 0 verified locally. Grouped by the pipeline
+# stage that needs them, so an over-budget build can skip a group it hasn't reached
+# (see docs/BUILD_PLAN.md "If you're over budget").
+
+# --- Stage 0-2: contracts, ingestion, gold marts -------------------------------------
+pandas>=2.2,<3.0
+pyarrow>=20.0                 # parquet engine for the bronze/silver/gold layers
+numpy>=1.26,<2.0
+PyYAML>=6.0
+pydantic>=2.12,<3.0           # validates contracts/kpi_contracts.yaml
+duckdb>=1.1                   # SQL over the parquet layers where SQL reads better
+
+# --- Stage 2-3: anomaly detection and driver analysis --------------------------------
+scipy>=1.15
+statsmodels>=0.14             # STL seasonal decomposition + OLS regression
+scikit-learn>=1.6
+
+# --- Stage 4: retrieval --------------------------------------------------------------
+sentence-transformers>=5.1    # all-MiniLM-L6-v2, runs locally, no API cost
+chromadb>=0.5                 # persisted to data/gold/vector_store/
+# The two pins below are not direct imports — they resolve a real three-way conflict that
+# a fresh `pip install chromadb` reintroduces. chromadb pulls protobuf 7.x; streamlit needs
+# <7 and tensorflow needs <6, so protobuf is held at 5.29. That in turn requires
+# googleapis-common-protos to stay on a build whose generated code predates protobuf 6 —
+# 1.75 raises VersionError ("gencode 6.33.5 / runtime 5.29.6") at import time.
+protobuf>=5.29,<6.0
+googleapis-common-protos>=1.65,<1.70
+# Also note: `sentence-transformers` imports `transformers`, which probes for TensorFlow and
+# raises on a Keras 3 install. `src/rag/embed_index.py` sets TRANSFORMERS_NO_TF=1 above its
+# imports to disarm that probe; the ordering there is load-bearing, not cosmetic.
+
+# --- Stage 6: the one LLM call ------------------------------------------------------
+anthropic>=0.40
+python-dotenv>=1.0
+
+# --- Stage 9-11: API and UI ---------------------------------------------------------
+fastapi>=0.115
+uvicorn>=0.30
+streamlit>=1.45
+altair>=5.5                   # charts in the Streamlit app
+
+# --- Tests --------------------------------------------------------------------------
+pytest>=8.0
+
+# --- Optional stretch (ARCHITECTURE_SPEC.md 5d) — install only if ahead of budget ----
+# lightgbm>=4.6
+# shap>=0.46

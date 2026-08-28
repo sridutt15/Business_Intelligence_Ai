@@ -1,0 +1,358 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "corpus": {
+    "chunks": 28,
+    "substantive": 7,
+    "low_signal": 21,
+    "regions": [
+      "East",
+      "North",
+      "South",
+      "West"
+    ]
+  },
+  "method": "Every query built by src.rag.retrieve.build_query for a real (KPI, region) cell; every document scored by cosine similarity in the persisted space. Relevance labels come from the corpus's own event_type prefix, not from hand-labelling.",
+  "queries_scored": 20,
+  "pairs_scored": 140,
+  "distributions": {
+    "substantive": {
+      "n": 35,
+      "min": 0.1191,
+      "p25": 0.2452,
+      "median": 0.2917,
+      "p90": 0.4345,
+      "max": 0.6045,
+      "mean": 0.303
+    },
+    "low_signal": {
+      "n": 105,
+      "min": 0.0807,
+      "p25": 0.1635,
+      "median": 0.1944,
+      "p90": 0.304,
+      "max": 0.4205,
+      "mean": 0.2107
+    }
+  },
+  "thresholds_in_force": {
+    "min_similarity_to_cite": 0.4,
+    "low_signal_similarity_penalty": 0.5,
+    "low_signal_admitted_as_citable_pct": 8.6,
+    "low_signal_admitted_then_discounted_to_at_most": 0.2103
+  },
+  "head_to_head": {
+    "contested_cells": 20,
+    "substantive_wins": 13,
+    "substantive_win_pct": 65.0,
+    "winning_margins": {
+      "n": 13,
+      "min": 0.0095,
+      "p25": 0.0785,
+      "median": 0.1244,
+      "p90": 0.2699,
+      "max": 0.3558,
+      "mean": 0.1436
+    },
+    "losses": [
+      {
+        "kpi": "gov",
+        "region": "East",
+        "query": "Gross Order Value (GOV) East Marketing / campaign spend",
+        "best_substantive": "DOC007",
+        "best_substantive_score": 0.1683,
+        "best_low_signal": "DOC027",
+        "best_low_signal_score": 0.248,
+        "margin": -0.0796,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "orders_count",
+        "region": "East",
+        "query": "Orders East Marketing / campaign spend",
+        "best_substantive": "DOC007",
+        "best_substantive_score": 0.2464,
+        "best_low_signal": "DOC011",
+        "best_low_signal_score": 0.4121,
+        "margin": -0.1657,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "aov",
+        "region": "East",
+        "query": "Average Order Value (AOV) East Discount depth",
+        "best_substantive": "DOC007",
+        "best_substantive_score": 0.1315,
+        "best_low_signal": "DOC009",
+        "best_low_signal_score": 0.2081,
+        "margin": -0.0766,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "cancellation_rate",
+        "region": "East",
+        "query": "Cancellation Rate East Delivery time performance",
+        "best_substantive": "DOC007",
+        "best_substantive_score": 0.1191,
+        "best_low_signal": "DOC027",
+        "best_low_signal_score": 0.2002,
+        "margin": -0.081,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "cancellation_rate",
+        "region": "South",
+        "query": "Cancellation Rate South Delivery time performance",
+        "best_substantive": "DOC002",
+        "best_substantive_score": 0.2026,
+        "best_low_signal": "DOC017",
+        "best_low_signal_score": 0.4108,
+        "margin": -0.2082,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "unique_customers",
+        "region": "East",
+        "query": "Unique Customers East Marketing / campaign spend",
+        "best_substantive": "DOC007",
+        "best_substantive_score": 0.259,
+        "best_low_signal": "DOC011",
+        "best_low_signal_score": 0.4016,
+        "margin": -0.1426,
+        "substantive_wins": false
+      },
+      {
+        "kpi": "unique_customers",
+        "region": "North",
+        "query": "Unique Customers North Marketing / campaign spend",
+        "best_substantive": "DOC005",
+        "best_substantive_score": 0.3086,
+        "best_low_signal": "DOC013",
+        "best_low_signal_score": 0.3919,
+        "margin": -0.0833,
+        "substantive_wins": false
+      }
+    ]
+  },
+  "contests": [
+    {
+      "kpi": "gov",
+      "region": "East",
+      "query": "Gross Order Value (GOV) East Marketing / campaign spend",
+      "best_substantive": "DOC007",
+      "best_substantive_score": 0.1683,
+      "best_low_signal": "DOC027",
+      "best_low_signal_score": 0.248,
+      "margin": -0.0796,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "gov",
+      "region": "North",
+      "query": "Gross Order Value (GOV) North Marketing / campaign spend",
+      "best_substantive": "DOC005",
+      "best_substantive_score": 0.3519,
+      "best_low_signal": "DOC013",
+      "best_low_signal_score": 0.2275,
+      "margin": 0.1244,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "gov",
+      "region": "South",
+      "query": "Gross Order Value (GOV) South Marketing / campaign spend",
+      "best_substantive": "DOC002",
+      "best_substantive_score": 0.4433,
+      "best_low_signal": "DOC012",
+      "best_low_signal_score": 0.1829,
+      "margin": 0.2605,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "gov",
+      "region": "West",
+      "query": "Gross Order Value (GOV) West Marketing / campaign spend",
+      "best_substantive": "DOC004",
+      "best_substantive_score": 0.3289,
+      "best_low_signal": "DOC018",
+      "best_low_signal_score": 0.2353,
+      "margin": 0.0935,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "orders_count",
+      "region": "East",
+      "query": "Orders East Marketing / campaign spend",
+      "best_substantive": "DOC007",
+      "best_substantive_score": 0.2464,
+      "best_low_signal": "DOC011",
+      "best_low_signal_score": 0.4121,
+      "margin": -0.1657,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "orders_count",
+      "region": "North",
+      "query": "Orders North Marketing / campaign spend",
+      "best_substantive": "DOC005",
+      "best_substantive_score": 0.4175,
+      "best_low_signal": "DOC013",
+      "best_low_signal_score": 0.4079,
+      "margin": 0.0095,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "orders_count",
+      "region": "South",
+      "query": "Orders South Marketing / campaign spend",
+      "best_substantive": "DOC002",
+      "best_substantive_score": 0.6045,
+      "best_low_signal": "DOC017",
+      "best_low_signal_score": 0.2487,
+      "margin": 0.3558,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "orders_count",
+      "region": "West",
+      "query": "Orders West Marketing / campaign spend",
+      "best_substantive": "DOC004",
+      "best_substantive_score": 0.4212,
+      "best_low_signal": "DOC008",
+      "best_low_signal_score": 0.2637,
+      "margin": 0.1574,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "aov",
+      "region": "East",
+      "query": "Average Order Value (AOV) East Discount depth",
+      "best_substantive": "DOC007",
+      "best_substantive_score": 0.1315,
+      "best_low_signal": "DOC009",
+      "best_low_signal_score": 0.2081,
+      "margin": -0.0766,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "aov",
+      "region": "North",
+      "query": "Average Order Value (AOV) North Discount depth",
+      "best_substantive": "DOC005",
+      "best_substantive_score": 0.2526,
+      "best_low_signal": "DOC010",
+      "best_low_signal_score": 0.1841,
+      "margin": 0.0685,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "aov",
+      "region": "South",
+      "query": "Average Order Value (AOV) South Discount depth",
+      "best_substantive": "DOC002",
+      "best_substantive_score": 0.2739,
+      "best_low_signal": "DOC017",
+      "best_low_signal_score": 0.2245,
+      "margin": 0.0493,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "aov",
+      "region": "West",
+      "query": "Average Order Value (AOV) West Discount depth",
+      "best_substantive": "DOC003",
+      "best_substantive_score": 0.3168,
+      "best_low_signal": "DOC008",
+      "best_low_signal_score": 0.2297,
+      "margin": 0.0871,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "cancellation_rate",
+      "region": "East",
+      "query": "Cancellation Rate East Delivery time performance",
+      "best_substantive": "DOC007",
+      "best_substantive_score": 0.1191,
+      "best_low_signal": "DOC027",
+      "best_low_signal_score": 0.2002,
+      "margin": -0.081,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "cancellation_rate",
+      "region": "North",
+      "query": "Cancellation Rate North Delivery time performance",
+      "best_substantive": "DOC005",
+      "best_substantive_score": 0.3154,
+      "best_low_signal": "DOC030",
+      "best_low_signal_score": 0.1697,
+      "margin": 0.1458,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "cancellation_rate",
+      "region": "South",
+      "query": "Cancellation Rate South Delivery time performance",
+      "best_substantive": "DOC002",
+      "best_substantive_score": 0.2026,
+      "best_low_signal": "DOC017",
+      "best_low_signal_score": 0.4108,
+      "margin": -0.2082,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "cancellation_rate",
+      "region": "West",
+      "query": "Cancellation Rate West Delivery time performance",
+      "best_substantive": "DOC004",
+      "best_substantive_score": 0.5849,
+      "best_low_signal": "DOC008",
+      "best_low_signal_score": 0.4205,
+      "margin": 0.1644,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "unique_customers",
+      "region": "East",
+      "query": "Unique Customers East Marketing / campaign spend",
+      "best_substantive": "DOC007",
+      "best_substantive_score": 0.259,
+      "best_low_signal": "DOC011",
+      "best_low_signal_score": 0.4016,
+      "margin": -0.1426,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "unique_customers",
+      "region": "North",
+      "query": "Unique Customers North Marketing / campaign spend",
+      "best_substantive": "DOC005",
+      "best_substantive_score": 0.3086,
+      "best_low_signal": "DOC013",
+      "best_low_signal_score": 0.3919,
+      "margin": -0.0833,
+      "substantive_wins": false
+    },
+    {
+      "kpi": "unique_customers",
+      "region": "South",
+      "query": "Unique Customers South Marketing / campaign spend",
+      "best_substantive": "DOC002",
+      "best_substantive_score": 0.4624,
+      "best_low_signal": "DOC017",
+      "best_low_signal_score": 0.1901,
+      "margin": 0.2723,
+      "substantive_wins": true
+    },
+    {
+      "kpi": "unique_customers",
+      "region": "West",
+      "query": "Unique Customers West Marketing / campaign spend",
+      "best_substantive": "DOC003",
+      "best_substantive_score": 0.369,
+      "best_low_signal": "DOC018",
+      "best_low_signal_score": 0.2905,
+      "margin": 0.0785,
+      "substantive_wins": true
+    }
+  ]
+}

@@ -1,0 +1,1003 @@
+# =====================================================================================
+# RootLens AI — KPI Semantic Contract  (Stage 0)
+# =====================================================================================
+# THE single rulebook. Definitions, calculations, drivers, thresholds, lineage and access
+# restrictions live here and nowhere else. No downstream module may hardcode a formula, a
+# threshold, a persona rule, a canonical category value, a confidence weight or a model
+# price — every one of those is read from this file at runtime.
+#
+# Validated by:  py -3 -m src.contracts        (pydantic model in src/contracts.py)
+# Data verified: docs/DATA_DICTIONARY.md (schema-inspected 2026-08-26, Phase 0)
+# =====================================================================================
+
+version: "1.0.0"
+
+metadata:
+  name: RootLens AI KPI Contract
+  dataset: QuickEats food delivery
+  owner: RootLens team
+  data_window: {start: "2025-01-01", end: "2026-12-31", days: 730}
+  verified_against_raw_files: "2026-08-26"
+  notes: >-
+    Column names, category value sets and numeric ranges in this contract were confirmed
+    programmatically against data/raw/*.csv by scripts/inspect_schemas.py. See
+    docs/DATA_DICTIONARY.md section 12 for the list of screenshot-era errors corrected.
+
+# -------------------------------------------------------------------------------------
+# SOURCES — three genuinely different grains and refresh cadences (Requirement 1)
+# -------------------------------------------------------------------------------------
+sources:
+  orders:
+    file: data/raw/orders.csv
+    grain: transaction              # one row per order, timestamped to the second
+    refresh_cadence: continuous     # streams all day; rolled up to daily for KPIs
+    rollup_to: daily
+    row_count: 180120
+    date_column: order_datetime
+    date_format: "%Y-%m-%d %H:%M:%S"
+    freshness_sla_hours: 4
+    role: primary fact table
+    known_defects: [duplicate_rows_120, null_restaurant_id_60, null_delivery_partner_id_80,
+                    whitespace_region_60, casing_order_status_60, casing_payment_method_26,
+                    null_actual_delivery_minutes_30]
+
+  order_items:
+    file: data/raw/order_items.csv
+    grain: order_item               # one row per item occurrence within an order
+    refresh_cadence: continuous
+    rollup_to: daily
+    row_count: 327811
+    date_column: null               # no own date; inherits via order_id -> orders
+    freshness_sla_hours: 4
+    role: item-level detail for item-mix analysis
+    known_defects: [duplicate_rows_40, negative_item_price_20, zero_quantity_20,
+                    casing_food_category_40]
+
+  marketing_daily:
+    file: data/raw/marketing_daily.csv
+    grain: daily_x_region_x_segment_x_channel   # natively pre-aggregated, NOT transactional
+    refresh_cadence: daily
+    rollup_to: daily
+    row_count: 35040                # 730 x 4 x 4 x 3 rows, but only 35,016 distinct keys:
+                                    # 24 keys duplicated, 24 cells missing (see below)
+    date_column: date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 24
+    role: marketing spend context
+    known_defects: [negative_campaign_spend_15, whitespace_region_15, casing_channel_20,
+                    key_corrupted_rows_35, key_collision_unresolved_24, missing_cells_24,
+                    flat_baseline_spend_25451]
+
+  calendar:
+    file: data/raw/calendar.csv
+    grain: daily
+    refresh_cadence: static         # a reference calendar; changes once a year at most
+    rollup_to: daily
+    row_count: 730
+    date_column: date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 8760
+    role: temporal / festival context
+    known_defects: []
+
+  customers:
+    file: data/raw/customers.csv
+    grain: entity                   # one row per customer, slowly changing
+    refresh_cadence: daily
+    rollup_to: null
+    row_count: 40000
+    date_column: registration_date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 24
+    role: supplies the customer_type dimension
+    known_defects: [whitespace_customer_type_40, casing_home_region_40,
+                    null_registration_date_20]
+
+  restaurants:
+    file: data/raw/restaurants.csv
+    grain: entity
+    refresh_cadence: daily
+    rollup_to: null
+    row_count: 1500
+    date_column: onboarding_date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 24
+    role: supplies the restaurant_segment dimension; onboarding_date drives sparse-history
+    known_defects: [whitespace_region_20, whitespace_restaurant_name_10,
+                    casing_restaurant_segment_20, rating_out_of_range_10]
+
+  delivery_partners:
+    file: data/raw/delivery_partners.csv
+    grain: entity
+    refresh_cadence: daily
+    rollup_to: null
+    row_count: 4500
+    date_column: join_date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 24
+    role: partner reference data
+    known_defects: []               # the one fully clean file
+
+  business_documents:
+    file: data/raw/business_documents.csv
+    grain: event                    # irregular, event-level; never forced into the tabular grain
+    refresh_cadence: ad_hoc
+    rollup_to: null
+    row_count: 30
+    date_column: document_date
+    date_format: "%Y-%m-%d"
+    freshness_sla_hours: 720
+    role: RAG corpus (Stage 4) — qualitative evidence only, never a numeric source
+    known_defects: [null_document_text_2, whitespace_region_4,
+                    low_signal_INFO_rows_23_of_30]
+
+# -------------------------------------------------------------------------------------
+# DIMENSIONS — canonical value sets. Stage 1 cleaning conforms to exactly these.
+# -------------------------------------------------------------------------------------
+dimensions:
+  region:
+    canonical_values: [North, South, East, West]
+    source_column: orders.region
+    authority_note: >-
+      orders.region is authoritative for all KPI aggregation (the fulfilment region).
+      It disagrees with restaurants.region on 1,658 of 180,060 joinable rows; those rows
+      are counted as region_conflict_rows in the data-quality log, never silently reconciled.
+    normalization: [strip_whitespace, title_case]
+
+  restaurant_segment:
+    canonical_values: [Quick Service, Casual Dining, Premium Dining, Cloud Kitchen]
+    source_column: restaurants.restaurant_segment      # via join on orders.restaurant_id
+    unknown_label: Unknown        # for the 60 orders with a null restaurant_id
+    normalization: [strip_whitespace, title_case]
+
+  channel:
+    canonical_values: [Mobile App, Website, Partner Platform]
+    source_column: orders.channel
+    normalization: [strip_whitespace, title_case]
+
+  customer_type:
+    canonical_values: [Regular, Plus, Premium]
+    source_column: customers.customer_type             # via join on orders.customer_id
+    unknown_label: Unknown
+    normalization: [strip_whitespace, title_case]
+
+  order_status:
+    canonical_values: [Delivered, Cancelled, Picked Up, Accepted, Preparing, Placed]
+    source_column: orders.order_status
+    normalization: [strip_whitespace, title_case]
+    note: >-
+      Six statuses, not three. 11,264 orders are in flight (Picked Up / Accepted /
+      Preparing / Placed). The KPI rule status != 'Cancelled' deliberately counts them in
+      GOV — "gross" order value is booked at order time, not at delivery.
+
+  payment_method:
+    canonical_values: [UPI, Card, Wallet, Cash on Delivery]
+    source_column: orders.payment_method
+    unknown_label: Unknown        # for the 80 nulls
+    normalization: [strip_whitespace, canonical_case_map]
+
+  food_category:
+    canonical_values: [Pizza, Beverages, Biryani, South Indian, North Indian, Snacks,
+                       Desserts, Healthy, Chinese, Burger]
+    source_column: order_items.food_category
+    normalization: [strip_whitespace, title_case]
+
+# -------------------------------------------------------------------------------------
+# ANALYSIS WINDOWS — one place to change the shape of every time comparison
+# -------------------------------------------------------------------------------------
+analysis:
+  baseline_days: 28               # trailing rolling baseline for z-scores
+  comparison_lag_days: 7          # week-over-week pct_change
+  window_days: 7                  # length of the "current" analysis window for drill-down
+  min_baseline_observations: 14    # below this, z-score is not computed (sparse-history path)
+  sparse_history_days: 30         # an entity newer than this is flagged limited-history
+  stl_min_history_days: 60        # STL seasonal decomposition needs at least this much
+  stl_period_days: 7              # weekly seasonality
+
+  # ---------------------------------------------------------------------------------
+  # Grain policy — the key Phase 0 finding. See docs/DATA_DICTIONARY.md section 5.
+  # Monitoring and drill-down MUST run at different grains: at the full four-dimension
+  # grain the median cell holds 2 orders/day and 46% of (cell, day) slots are empty, so a
+  # z-score there measures Poisson noise. Monitoring grains below are all >=100% dense.
+  # ---------------------------------------------------------------------------------
+  monitor_grains:
+    - []                          # company total
+    - [region]                    # 4 cells, 60 orders/cell/day, GOV CV 0.195
+    - [region, channel]           # 12 cells, 16 orders/cell/day, GOV CV 0.305
+  drilldown_order: [region, restaurant_segment, channel, customer_type]
+  drilldown_explained_threshold: 0.60   # stop drilling once top 1-2 levels explain >=60%
+  drilldown_min_cell_orders: 20          # a level thinner than this is reported as low-support
+  # A dimension whose levels move in opposite directions produces a net change far smaller
+  # than the gross movement, and a "share of the net change" can then exceed 100% without
+  # explaining anything. Below this coherence ratio (|net change| / sum of |level changes|)
+  # the dimension is reported as offsetting and is never allowed to satisfy the stop rule.
+  drilldown_min_coherence: 0.50
+
+  # Which registry driver a drill-down hit on each dimension maps to. Drill-down is a
+  # global method driven by drilldown_order, so a dimension hit is always emittable even
+  # when a KPI's known_drivers list does not name it; known_drivers governs the regression
+  # candidate set. Validated against the driver registry at load time.
+  drilldown_driver_map:
+    region: mix_region
+    restaurant_segment: mix_segment
+    channel: mix_channel
+    customer_type: customer_type_mix
+
+  # Stage 3c — OLS over a trailing feature table, refitted per request on data up to
+  # as_of only. Never fit once over the whole panel: that leaks the future into the past.
+  regression:
+    training_days: 180              # trailing window the model is fitted on
+    min_observations: 60            # below this the regression is reported as not run
+    min_feature_variation: 1.0e-9   # a constant column carries no information — dropped
+    max_p_value_to_report: 0.10     # weaker associations are kept but marked not_significant
+    collinearity_warn_correlation: 0.80
+    standardize: true               # report comparable betas alongside raw coefficients
+    include_lagged_kpi: true        # lag control, so coefficients are partial of the trend
+    lag_days: 7
+
+# -------------------------------------------------------------------------------------
+# KPIS — 5 monitored KPIs (Requirement 1: "three to five connected KPIs")
+# -------------------------------------------------------------------------------------
+kpis:
+  gov:
+    name: Gross Order Value (GOV)
+    description: Total value of all orders booked, excluding cancellations.
+    unit: currency
+    grain: daily
+    formula: "SUM(order_value) WHERE order_status != 'Cancelled'"
+    formula_columns: [order_value, order_status]
+    higher_is_better: true
+    dimensions: [region, restaurant_segment, channel, customer_type]
+    monitor_grains: [[], [region], [region, channel]]
+    source_tables: [orders]
+    refresh_cadence: daily
+    materiality:
+      statistical_z_threshold: 2.5
+      business_threshold: 0.15          # p90 of |7d-window vs prior-7d| at region grain
+      business_metric: pct_change_window
+      material_impact_floor: 4200.0     # p90 of |absolute window change| at region grain
+      impact_unit: currency_per_day
+      impact_basis: absolute_change
+    known_drivers: [price_aov, volume_orders, mix_region, mix_segment, mix_channel,
+                    marketing_spend, festival_calendar, competitor_activity,
+                    delivery_performance]
+    methods: [dimensional_drilldown, pvm_decomposition, ols_regression]
+    lineage: [orders.csv]
+    access_control:
+      frontline:         {region_scope: own_region_and_segment, visible: false}
+      regional_manager:  {region_scope: own_region,             visible: true}
+      executive:         {region_scope: all_regions,            visible: true}
+
+  orders_count:
+    name: Orders
+    description: Count of distinct orders booked, excluding cancellations.
+    unit: count
+    grain: daily
+    formula: "COUNT(DISTINCT order_id) WHERE order_status != 'Cancelled'"
+    formula_columns: [order_id, order_status]
+    higher_is_better: true
+    dimensions: [region, restaurant_segment, channel, customer_type]
+    monitor_grains: [[], [region], [region, channel]]
+    source_tables: [orders]
+    refresh_cadence: daily
+    materiality:
+      statistical_z_threshold: 2.5
+      business_threshold: 0.15
+      business_metric: pct_change_window
+      material_impact_floor: 9.0        # p90 of |absolute window change| at region grain
+      impact_unit: orders_per_day
+      impact_basis: absolute_change
+    known_drivers: [marketing_spend, festival_calendar, delivery_performance,
+                    cancellation_rate, competitor_activity, mix_region, mix_channel]
+    methods: [dimensional_drilldown, ols_regression]
+    lineage: [orders.csv]
+    access_control:
+      frontline:         {region_scope: own_region_and_segment, visible: true}
+      regional_manager:  {region_scope: own_region,             visible: true}
+      executive:         {region_scope: all_regions,            visible: true}
+
+  aov:
+    name: Average Order Value (AOV)
+    description: GOV divided by order count — the per-order price/basket measure.
+    unit: currency
+    grain: daily
+    formula: "gov / orders_count"
+    formula_columns: [order_value, order_id, order_status]
+    derived_from: [gov, orders_count]
+    higher_is_better: true
+    dimensions: [region, restaurant_segment, channel, customer_type]
+    monitor_grains: [[], [region]]      # not monitored at region x channel: ratio too noisy
+    source_tables: [orders, order_items]
+    refresh_cadence: daily
+    materiality:
+      statistical_z_threshold: 2.0      # tighter: AOV is a ratio, so it moves less
+      business_threshold: 0.05          # already well calibrated on the window basis (p90 0.054)
+      business_metric: pct_change_window
+      material_impact_floor: 22.0       # p90 of |absolute window change| at region grain
+      impact_unit: currency
+      impact_basis: absolute_change
+    known_drivers: [mix_segment, item_mix, discounting, customer_type_mix, mix_channel]
+    methods: [dimensional_drilldown, ols_regression]
+    lineage: [orders.csv, order_items.csv]
+    access_control:
+      frontline:         {region_scope: own_region_and_segment, visible: false}
+      regional_manager:  {region_scope: own_region,             visible: true}
+      executive:         {region_scope: all_regions,            visible: true}
+
+  cancellation_rate:
+    name: Cancellation Rate
+    description: Share of all orders that were cancelled.
+    unit: rate
+    grain: daily
+    formula: "COUNT(order_id WHERE order_status == 'Cancelled') / COUNT(order_id)"
+    formula_columns: [order_id, order_status]
+    higher_is_better: false
+    dimensions: [region, restaurant_segment, channel, customer_type]
+    monitor_grains: [[], [region]]
+    source_tables: [orders]
+    refresh_cadence: daily
+    materiality:
+      statistical_z_threshold: 2.5
+      business_threshold: 0.025         # 2.5 percentage points (p90 window basis: 0.028)
+      business_metric: pct_point_change_window
+      # For a rate, business impact is not the rate change — it is the number of extra
+      # cancelled orders it represents. impact = |rate change| x window mean order volume,
+      # which is a genuinely different quantity from the relative term rather than a
+      # re-squaring of it. 3.0 extra cancellations/day sits near the total-grain p90.
+      material_impact_floor: 3.0
+      impact_unit: extra_cancelled_orders_per_day
+      impact_basis: rate_times_volume
+    known_drivers: [delivery_performance, restaurant_capacity, payment_issues,
+                    delivery_partner_availability, mix_channel]
+    methods: [dimensional_drilldown, ols_regression]
+    lineage: [orders.csv]
+    access_control:
+      frontline:         {region_scope: own_region_and_segment, visible: true}
+      regional_manager:  {region_scope: own_region,             visible: true}
+      executive:         {region_scope: all_regions,            visible: true}
+
+  unique_customers:
+    name: Unique Customers
+    description: Count of distinct customers who placed a non-cancelled order.
+    unit: count
+    grain: daily
+    formula: "COUNT(DISTINCT customer_id) WHERE order_status != 'Cancelled'"
+    formula_columns: [customer_id, order_status]
+    higher_is_better: true
+    dimensions: [region, restaurant_segment, channel, customer_type]
+    monitor_grains: [[], [region]]
+    source_tables: [orders]
+    refresh_cadence: daily
+    additivity: non_additive            # distinct counts do not sum across dimension cells
+    materiality:
+      statistical_z_threshold: 2.5
+      business_threshold: 0.15
+      business_metric: pct_change_window
+      material_impact_floor: 9.0       # p90 of |absolute window change| at region grain
+      impact_unit: customers_per_day
+      impact_basis: absolute_change
+    known_drivers: [customer_churn, new_customer_acquisition, marketing_spend,
+                    festival_calendar, competitor_activity, customer_type_mix]
+    methods: [dimensional_drilldown, ols_regression]
+    lineage: [orders.csv]
+    access_control:
+      frontline:         {region_scope: own_region_and_segment, visible: true}
+      regional_manager:  {region_scope: own_region,             visible: true}
+      executive:         {region_scope: all_regions,            visible: true}
+
+# -------------------------------------------------------------------------------------
+# DRIVER CATALOG
+# driver -> controllable lever -> action owner -> monitoring plan  (Requirement: the
+# recommended-action chain). `measurable_from` is the honesty guard: a driver with
+# evidence_only: true can NEVER be assigned a numeric contribution by Stage 3, because
+# this dataset contains nothing to measure it with. prior_weight is mutated by Stage 8
+# feedback (data/driver_prior_weights.json overlays these defaults).
+# -------------------------------------------------------------------------------------
+drivers:
+  price_aov:
+    label: Price / basket size (AOV)
+    method: pvm_decomposition
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: pricing and discount policy
+    owner: Regional Pricing Manager
+    monitoring_plan: Track AOV and discount depth daily for 7 days
+    prior_weight: 1.0
+    evidence_terms: [price, pricing, basket, average order value]
+
+  volume_orders:
+    label: Order volume
+    method: pvm_decomposition
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: demand generation and campaign budget
+    owner: Regional Operations Manager
+    monitoring_plan: Track daily order count against the 28-day baseline for 7 days
+    prior_weight: 1.0
+    evidence_terms: [order volume, volume, demand, footfall, order activity]
+
+  mix_region:
+    label: Regional mix shift
+    method: dimensional_drilldown
+    measurable_from: [orders]
+    controllable: false
+    controllable_lever: regional budget reallocation
+    owner: Head of Regional Operations
+    monitoring_plan: Track each region's share of total GOV weekly
+    prior_weight: 1.0
+    evidence_terms: [regional mix, region mix, cross-region, across regions]
+
+  mix_segment:
+    label: Restaurant-segment mix shift
+    method: dimensional_drilldown
+    measurable_from: [orders, restaurants]
+    controllable: true
+    controllable_lever: restaurant partner acquisition and promotion placement
+    owner: Restaurant Partnerships Lead
+    monitoring_plan: Track segment share of orders and GOV weekly
+    prior_weight: 1.0
+    evidence_terms: [restaurant mix, segment mix, Quick Service, Casual Dining, Premium Dining, Cloud Kitchen]
+
+  mix_channel:
+    label: Channel mix shift
+    method: dimensional_drilldown
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: channel-specific marketing spend and app promotion
+    owner: Digital Channel Manager
+    monitoring_plan: Track channel share of orders daily for 7 days
+    prior_weight: 1.0
+    evidence_terms: [channel mix, Mobile App, Website, Partner Platform]
+
+  customer_type_mix:
+    label: Customer-tier mix shift
+    method: dimensional_drilldown
+    measurable_from: [orders, customers]
+    controllable: true
+    controllable_lever: loyalty tier benefits and targeted offers
+    owner: CRM / Loyalty Manager
+    monitoring_plan: Track order share by customer tier weekly
+    prior_weight: 1.0
+    evidence_terms: [customer tier, loyalty tier, Plus member, Premium member]
+
+  item_mix:
+    label: Food-category mix shift
+    method: dimensional_drilldown
+    measurable_from: [order_items]
+    controllable: true
+    controllable_lever: menu merchandising and category promotion
+    owner: Category Manager
+    monitoring_plan: Track category share of item value weekly
+    prior_weight: 1.0
+    evidence_terms: [menu, food category, category mix, merchandising]
+
+  discounting:
+    label: Discount depth
+    method: ols_regression
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: discount budget and coupon rules
+    owner: Regional Pricing Manager
+    monitoring_plan: Track discount_amount as a share of order_value daily
+    financial: true                 # RBAC: executive only
+    prior_weight: 1.0
+    evidence_terms: [discount, coupon, promotion, promotional, markdown]
+
+  marketing_spend:
+    label: Marketing / campaign spend
+    method: ols_regression
+    measurable_from: [marketing_daily]
+    metric_columns: [campaign_spend]
+    controllable: true
+    controllable_lever: campaign budget by region, segment and channel
+    owner: Regional Marketing Manager
+    monitoring_plan: Track campaign_spend against orders with a 0-3 day lag for 14 days
+    financial: true
+    prior_weight: 1.0
+    evidence_terms: [campaign, marketing, advertising, media spend]
+    baseline_spend: 50.0            # campaign_spend has a hard floor at exactly 50.0
+    regression_transform: excess_over_baseline   # max(campaign_spend - 50, 0)
+    note: >-
+      72.6% of marketing rows (25,451 of 35,040) carry campaign_spend of exactly 50.0 and
+      nothing falls between 0 and 50 — so 50 is the "no active campaign" baseline, not a
+      measurement. Stage 3 must regress on excess-over-baseline (or a campaign_active
+      flag); regressing on raw spend spends 73% of the sample on a constant. Variable
+      spend concentrates in Mobile App (66% of rows above baseline) and Quick Service
+      (45%), and is scarce in Partner Platform (3.5%) and Premium Dining (8.5%).
+
+  festival_calendar:
+    label: Festival / seasonal calendar
+    method: ols_regression
+    measurable_from: [calendar]
+    controllable: false
+    controllable_lever: none — plan capacity around it rather than change it
+    owner: Demand Planning
+    monitoring_plan: Compare against the same festival window in the prior year
+    prior_weight: 1.0
+    evidence_terms: [festival, festive, seasonal, holiday]
+    note: >-
+      Only one festival exists in this data — QuickEats Food Festival, Oct 15-21 in both
+      2025 and 2026 (14 days total). The 2025 window is the prior-year baseline for 2026.
+
+  delivery_performance:
+    label: Delivery time performance
+    method: ols_regression
+    measurable_from: [orders]
+    metric_columns: [actual_delivery_minutes, estimated_delivery_minutes]
+    controllable: true
+    controllable_lever: delivery partner allocation and dispatch routing
+    owner: Regional Operations Manager
+    monitoring_plan: Track actual-vs-estimated delivery minutes daily for 7 days
+    prior_weight: 1.0
+    evidence_terms: [deliver, handoff, travel time, dispatch, late order]
+
+  delivery_partner_availability:
+    label: Delivery partner availability
+    method: ols_regression
+    measurable_from: [orders, delivery_partners]
+    controllable: true
+    controllable_lever: partner shift incentives and onboarding rate
+    owner: Fleet Manager
+    monitoring_plan: Track active partners per region per day for 14 days
+    prior_weight: 1.0
+    evidence_terms: [delivery partner, fleet, rider, courier, partner availability]
+    note: >-
+      Proxy only — the data has no shift or availability table. Measured as distinct
+      delivery_partner_id count per region-day, plus the 80 null-partner orders.
+
+  restaurant_capacity:
+    label: Restaurant fulfilment capacity
+    method: ols_regression
+    measurable_from: [orders, restaurants]
+    controllable: true
+    controllable_lever: restaurant capacity planning and prep-time SLAs
+    owner: Restaurant Partnerships Lead
+    monitoring_plan: Track orders-per-active-restaurant and delivery overrun weekly
+    prior_weight: 1.0
+    evidence_terms: [prep time, preparation, capacity, fulfil, onboarding]
+    note: >-
+      Proxy only — no preparation-time column exists in orders.csv (contrary to the
+      original dataset description). Measured as orders per active restaurant and the
+      actual-minus-estimated delivery gap.
+
+  payment_issues:
+    label: Payment failure / method issues
+    method: dimensional_drilldown
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: payment gateway configuration and retry logic
+    owner: Payments Engineering
+    monitoring_plan: Track cancellation rate by payment_method daily for 7 days
+    prior_weight: 1.0
+    evidence_terms: [payment, gateway, transaction failure]
+    note: Proxy only — measured as cancellation rate split by payment_method, plus the 80 null rows.
+
+  customer_churn:
+    label: Existing-customer churn
+    method: dimensional_drilldown
+    measurable_from: [orders, customers]
+    controllable: true
+    controllable_lever: win-back campaigns and retention offers
+    owner: CRM / Loyalty Manager
+    monitoring_plan: Track weekly returning-customer count and 28-day repeat rate
+    prior_weight: 1.0
+    evidence_terms: [churn, retention, win-back, lapsed customer]
+
+  new_customer_acquisition:
+    label: New-customer acquisition
+    method: dimensional_drilldown
+    measurable_from: [orders, customers]
+    controllable: true
+    controllable_lever: acquisition campaign budget and first-order incentives
+    owner: Growth Marketing Manager
+    monitoring_plan: Track first-time orderers per day for 14 days
+    prior_weight: 1.0
+    evidence_terms: [acquisition, new customer, first-order, sign-up]
+
+  cancellation_rate:
+    label: Cancellation rate
+    method: ols_regression
+    measurable_from: [orders]
+    controllable: true
+    controllable_lever: order acceptance rules and partner reliability
+    owner: Regional Operations Manager
+    monitoring_plan: Track cancellation rate daily for 7 days
+    prior_weight: 1.0
+    evidence_terms: [cancellation, cancelled order, order rejection]
+
+  competitor_activity:
+    label: Competitor activity
+    method: retrieval_only
+    measurable_from: [business_documents]
+    evidence_only: true            # HARD RULE: never receives a numeric contribution
+    controllable: false
+    controllable_lever: competitive pricing response
+    owner: Strategy
+    monitoring_plan: Monitor market intelligence documents weekly
+    prior_weight: 1.0
+    evidence_terms: [competitor, rival, market share, competitive]
+    note: >-
+      There is no competitor data in this dataset. This driver may only ever appear as
+      qualitative retrieved evidence, explicitly labelled unquantified. Stage 3 must not
+      assign it a contribution_pct.
+
+# -------------------------------------------------------------------------------------
+# PERSONAS — Stage 7 row/column security, applied BEFORE retrieval and before the LLM
+# -------------------------------------------------------------------------------------
+personas:
+  frontline:
+    label: Frontline / City Ops Analyst
+    region_scope: own_region_and_segment
+    requires_region: true
+    requires_segment: true
+    visible_kpis: [orders_count, cancellation_rate, unique_customers]
+    hidden_kpis: [gov, aov]
+    # `order_value` was listed here in the draft, but no gold mart has a column of that
+    # name (it is a raw orders.csv field). An inert entry in a deny-list is worse than no
+    # entry, because it looks like protection. The columns that actually carry order value
+    # into the marts are total_order_value / cancelled_order_value, and they are removed by
+    # access_policy.derivation_closure below rather than listed here, because they are only
+    # sensitive for a persona that cannot see `gov` — which is a derived fact, not a
+    # per-persona opinion.
+    hidden_columns: [discount_amount, platform_fee, campaign_spend]
+    document_scope: own_region
+    cross_region_comparison: false
+    narrative_style: {max_words: 60, horizon: today, focus: one immediate next step}
+    default_owner: City Operations Analyst
+    scope_note: >-
+      The dataset's finest geography is region, so "own city/segment" is implemented as
+      own region x own restaurant_segment — a single slice, narrower than a regional
+      manager's whole region.
+
+  regional_manager:
+    label: Regional Manager
+    region_scope: own_region
+    requires_region: true
+    requires_segment: false
+    visible_kpis: [gov, orders_count, aov, cancellation_rate, unique_customers]
+    hidden_kpis: []
+    hidden_columns: [discount_amount, platform_fee, campaign_spend]
+    document_scope: own_region
+    cross_region_comparison: false
+    narrative_style: {max_words: 150, horizon: this_week, focus: strongest controllable driver}
+    default_owner: Regional Operations Manager
+
+  executive:
+    label: Executive / HQ
+    region_scope: all_regions
+    requires_region: false
+    requires_segment: false
+    visible_kpis: [gov, orders_count, aov, cancellation_rate, unique_customers]
+    hidden_kpis: []
+    hidden_columns: []
+    document_scope: all_regions
+    cross_region_comparison: true
+    narrative_style: {max_words: 200, horizon: trend, focus: cross-region comparison and strategic risk}
+    default_owner: Chief Operating Officer
+
+# Columns classified financial. Hidden from any persona listing them in hidden_columns.
+financial_columns: [discount_amount, platform_fee, campaign_spend]
+
+# -------------------------------------------------------------------------------------
+# ACCESS POLICY — Stage 7. How the persona rules above are enforced against a dataframe.
+#
+# Hiding a KPI or a column is only real if the hidden quantity cannot be rebuilt from what
+# is left behind. MEASURED against the real gold marts (py -3 scripts/audit_access.py,
+# evidence in docs/access_audit.json) — the naive implementation of the persona rules above
+# leaks all three of frontline's hidden quantities:
+#
+#   gov            = total_order_value - cancelled_order_value   66,528 / 66,528 rows exact
+#   aov            = gov / orders_count                          66,528 / 66,528 rows exact
+#   campaign_spend = campaign_spend_baseline
+#                  + campaign_spend_excess                       35,001 / 35,040 rows exact
+#                                                                (the 39 are null spend)
+#   campaign_spend = campaign_spend_excess
+#                  + baseline_spend * marketing_cells_total      12,293 / 12,410 rows exact
+#                                                                in kpi_monitor (99.06%)
+#
+# So a frontline analyst handed a "GOV-free" frame could subtract two visible columns and
+# recover GOV to 3.6e-12, then divide by the orders count they are entitled to see and
+# recover AOV exactly. `derivation_closure` closes that: when a target is denied, the
+# columns that reconstruct it are denied too, transitively to a fixed point.
+#
+# A target may have several routes, and every one has to be shut — the fourth line above is
+# a second route to campaign_spend that survives in kpi_monitor, where the baseline column
+# itself is absent. It is only exact on 99.06% of rows (the residue is cells clipped at the
+# baseline floor), which is why `min_exact_fraction` exists: recovering a hidden figure on 99
+# rows in 100 is a breach, and a schema that only accepted exact identities would have forced
+# this route to be dropped rather than closed. The baseline multiplier is not a new constant
+# — it is drivers.marketing_spend.baseline_spend, already declared above.
+#
+# The cut is chosen, not guessed. Only inputs the persona is NOT independently entitled to
+# are removed, so closing `aov` never strips `orders_count` (a visible KPI for frontline).
+# `cut` narrows it further where collateral damage matters: both marketing routes are broken
+# by removing campaign_spend_excess alone, which leaves marketing_cells_total in place for
+# Stage 5's completeness terms. Where no `cut` is declared every non-granted input goes, which
+# is the conservative default and the right one for gov — a persona who may not see GOV has
+# no business holding an order-value column at all.
+# If every input of a denied target is independently granted, the rules are contradictory
+# and no filtering can fix it — `unresolvable: error` makes that a raised exception at
+# filter time rather than a quiet leak.
+#
+# `basis` is documentation of the identity's shape; the enforcement only needs the input
+# list. `verified` records how the identity was checked, so a reviewer can re-run it.
+# -------------------------------------------------------------------------------------
+access_policy:
+  derivation_closure: true
+  unresolvable: error
+  # Row scope is a mask, never a re-aggregation: a persona sees fewer rows of the same
+  # numbers, so a regional manager's North GOV equals the executive's North GOV. Filtering
+  # by dropping rows keeps that true; re-deriving totals per persona would not.
+  row_filter_basis: dimension_equality
+  # A persona whose scope needs a dimension the frame does not carry cannot be filtered
+  # safely, so it is refused rather than served unfiltered.
+  missing_dimension: error
+  column_derivations:
+    - target: gov
+      inputs: [total_order_value, cancelled_order_value]
+      basis: difference
+      verified: 66528 of 66528 kpi_daily rows exact, max abs error 3.6e-12
+    - target: aov
+      inputs: [gov, orders_count]
+      basis: ratio
+      verified: 64983 of 64983 comparable kpi_daily rows exact
+    - target: campaign_spend
+      inputs: [campaign_spend_baseline, campaign_spend_excess]
+      basis: sum
+      cut: [campaign_spend_excess]
+      verified: 35001 of 35001 comparable kpi_marketing rows exact; 39 rows have null spend
+    - target: campaign_spend
+      inputs: [campaign_spend_excess, marketing_cells_total]
+      basis: baseline_offset_sum          # excess + drivers.marketing_spend.baseline_spend
+      cut: [campaign_spend_excess]        # ... x marketing_cells_total
+      min_exact_fraction: 0.99
+      verified: >-
+        12293 of 12410 kpi_monitor rows exact (99.06%); the 117 exceptions are cells whose
+        spend sits below the 50.0 baseline, where excess is clipped to 0
+
+# -------------------------------------------------------------------------------------
+# MATERIALITY — Stage 2 (statistical significance + business impact, both required)
+#
+# CALIBRATED against the real panel, not guessed. Two findings from measuring the actual
+# distributions across all 17 monitored series x 730 days (see docs/DATA_DICTIONARY.md §15):
+#
+# 1. Comparing a single day against the day 7 days earlier is far too noisy to threshold.
+#    At region grain the median absolute day-vs-day-7 GOV change is 14.6%, so the original
+#    5% threshold sat BELOW the median — it fired on more than half of all cell-days.
+#    Comparing a trailing 7-day window against the prior 7-day window cuts the noise
+#    roughly in half (median 6.6%, p90 17.8%) and matches the window Stage 3 drills into.
+#    Thresholds below are set near the p90 of the WINDOW basis at region grain, so roughly
+#    the top tenth of movements clear the business test.
+#
+# 2. Relative change alone is not business impact. A +536% swing in a cell turning over
+#    ~5,000/day is commercially irrelevant, but it saturates any relative threshold. So the
+#    business component is the product of a relative term and an absolute-impact term:
+#
+#      biz_component = min(|relative_change| / business_threshold, 1)
+#                    * min(|absolute_change| / material_impact_floor, 1)
+#
+#    A movement must be both proportionally large AND commercially sizeable to score high.
+#    Floors are the p90 of |absolute window change| at region grain, so a p90 move saturates
+#    the impact term while a median move scores ~0.35 on it. Cancellation rate uses
+#    impact_basis: rate_times_volume, because for a rate the meaningful impact is the number
+#    of extra cancelled orders, not the size of the rate move.
+#
+# Calibration outcome over all 702 scorable dates x 49 monitored series (34,398 observations):
+# at min_materiality_to_report 0.40, 14.6% of observations are flagged — a median of 5
+# movements per date (p90 15), with only 3.6% of dates returning nothing. Flag rates by KPI
+# stay in a 7-14% band, and region|channel cells are correctly de-emphasised (4.5%) relative
+# to region (13%), because the impact floor discounts small cells.
+# Re-verified at the Phase 3 checkpoint on a 50-date sample: 14.7% flagged, median 6, p90 17,
+# 4.0% of dates empty — consistent with the figures above.
+# -------------------------------------------------------------------------------------
+materiality:
+  weights: {statistical: 0.5, business: 0.5}
+  z_normalizer: 4.0                 # stat_component = min(|z| / 4.0, 1.0)
+  bands: {high: 0.70, medium: 0.40} # >=0.70 HIGH, >=0.40 MEDIUM, else LOW
+  min_materiality_to_report: 0.40
+
+# -------------------------------------------------------------------------------------
+# CONFIDENCE — Stage 5. Weights must sum to 1.0 (enforced by the pydantic validator).
+#
+# The four weights and the two thresholds are ARCHITECTURE_SPEC.md section 7's, unchanged.
+# What Phase 6 added is the evidence that they mean something on this data. MEASURED by
+# `py -3 scripts/calibrate_confidence.py` over 79 real movements (27 dates spanning the
+# panel, all 5 KPIs, the real vector store) -> docs/confidence_calibration.json:
+#
+#   confidence   min 0.143   median 0.501   p90 0.619   max 0.800
+#   bands        HIGH 2      MEDIUM 74      LOW (abstain) 3
+#   components   statistical_significance median 0.345, data_completeness median 1.000
+#                (62% saturated), driver_agreement median 0.500, retrieval_relevance
+#                median 0.000 (54% exactly zero — no document in the window)
+#
+# Read that band split as a finding, not a miscalibration. On a 30-row corpus where half of
+# all windows retrieve nothing and most cells have one or two analysis methods agreeing, the
+# caveated middle band is where an honest system belongs; the confident band is reachable
+# (two cases at 0.80) and the abstention band is reachable (three cases, 0.14-0.39) without
+# either being the default. The script exits non-zero if that stops being true.
+# -------------------------------------------------------------------------------------
+confidence:
+  weights:
+    statistical_significance: 0.30
+    data_completeness: 0.25
+    driver_agreement: 0.25
+    retrieval_relevance: 0.20
+  z_normalizer: 4.0
+  thresholds: {high: 0.70, low: 0.40}   # >=0.70 confident, 0.40-0.70 caveated, <0.40 abstain
+
+  # A component at or below this is named explicitly — in the caveats a medium-band narrative
+  # must carry, and in the {weak_components} slot of the abstention text below. Set at half of
+  # a component's full value: a term supplying no more than half the evidence it could is a
+  # weakness the reader should be told about by name rather than left to infer from a score.
+  # MEASURED over the same 79 movements: 3 of the 4 components are named on the median
+  # assessment (mean 2.54, minimum 1), and the naming frequency is retrieval_relevance 77,
+  # driver_agreement 65, statistical_significance 59, data_completeness 0. That last zero is
+  # the point — the threshold discriminates, because it never names the one component this
+  # dataset actually supplies in full.
+  weak_component_threshold: 0.50
+
+  # ---------------------------------------------------------------------------------
+  # data_completeness — ARCHITECTURE_SPEC.md section 7 defines this as the fraction of
+  # required cells with no `missing` flag across orders, marketing_daily and calendar for
+  # the analysis window. Each source below contributes a 0-1 ratio measured over the
+  # movement's own cell, and the term is their weighted mean.
+  #
+  # Weights are by consequence, not by cell count. Pooling raw cells would let the orders
+  # source (thousands of order-field cells per window) drown out marketing's 84, and the
+  # documented marketing key-corruption defect is precisely the gap that should be visible.
+  #   cell_day_coverage 0.40 — an absent cell-day means the KPI itself has no value that day
+  #   defect_share      0.20 — a present order row missing one field is a partial loss
+  #   marketing cells   0.30 — the driver source; carries the known 24-cell corruption
+  #   calendar          0.10 — context only, feeding one regression feature
+  #
+  # MEASURED over all 12,410 monitor cell-days (7-day windows): cell_day_coverage is 1.0
+  # except in the panel's first six days (0.8% of windows), defect_share has a floor of
+  # 0.967 and dips below 1.0 on 19.4% of windows, marketing has a floor of 0.929 on 6.2%,
+  # and calendar is complete everywhere. So on THIS dataset the term is near-saturated at
+  # the monitor grains and is not what drives an abstention — that is a property of the
+  # data, not a broken formula, and the tests prove the term responds by withholding cells.
+  # ---------------------------------------------------------------------------------
+  completeness:
+    mart: kpi_monitor
+    window: current                     # the movement's current comparison window
+    terms:
+      - name: orders_cell_days
+        source: orders
+        basis: cell_day_coverage        # observed cell-days / window_days
+        weight: 0.40
+      - name: orders_field_defects
+        source: orders
+        basis: defect_share             # 1 - defect cells / (rows x required fields)
+        weight: 0.20
+        volume_column: total_orders
+        defect_columns: [orders_missing_delivery_time, orders_missing_payment,
+                         orders_unknown_segment]
+      - name: marketing_cells
+        source: marketing_daily
+        basis: reported_cell_ratio      # 1 - (missing + invalid) / total, summed over window
+        weight: 0.30
+        cells_total_column: marketing_cells_total
+        defect_columns: [marketing_cells_missing, marketing_cells_invalid]
+      - name: calendar_context
+        source: calendar
+        basis: date_coverage            # window dates with every required column populated
+        weight: 0.10
+        required_columns: [day_of_week, week_of_month]
+
+  # A retrieved document that is *about* a driver Stage 3 measured as flat is a contradiction
+  # between the two evidence sources, and section 7 requires it be flagged and the score
+  # capped rather than one source silently winning. Matching is a case-insensitive substring
+  # test of drivers.<id>.evidence_terms against the document text — deterministic, auditable,
+  # and with all the vocabulary in this file rather than in Python. It detects *candidate*
+  # contradictions: it knows a document is about a topic, not whether the document asserts a
+  # change. That is why the action is a cap and a flag, never a resolution.
+  # MEASURED: fires on 1 of the 79 calibration movements, and on exactly the case section 7
+  # names. `orders_count @ total` 2026-09-18 retrieves DOC002/EVT002 ("Campaign review: the
+  # South Quick Service Mobile App campaign is generating stronger-than-usual order
+  # activity", similarity 0.511, citable) while the regression measured campaign spend
+  # contributing +0.74% — below the flat floor. Raw confidence 0.7062 would have been a
+  # confident narrative; the cap makes it 0.69 and forces the conflict into the caveats.
+  contradiction_policy:
+    action: cap_confidence
+    cap_at: 0.69                        # forced into the medium band, never silently resolved
+    match_basis: driver_evidence_terms
+    require_citable: true               # below retrieval.min_similarity_to_cite it is not
+                                        # evidence, so it cannot contradict anything
+    require_substantive: true           # low-signal boilerplate is too vague to contradict
+    flat_contribution_pct: 1.0          # a quantified driver at or below this share of the
+                                        # prior window (percentage POINTS for a rate KPI) is
+                                        # "analytics says this did not move". A judgement,
+                                        # not a measurement: 1% of a ~96k/day GOV base is
+                                        # ~960/day, below any campaign a memo would write up.
+  sparse_history_policy:
+    action: cap_confidence
+    cap_at: 0.69
+    widen_uncertainty: true             # output must name the limited history explicitly
+  abstention_template: >-
+    Insufficient or contradictory evidence to determine the primary driver of this
+    movement. {weak_components}. No narrative was generated and no LLM call was made;
+    review the underlying data or widen the analysis window before acting.
+
+# -------------------------------------------------------------------------------------
+# RETRIEVAL — Stage 4. Single-shot, non-agentic.
+# -------------------------------------------------------------------------------------
+retrieval:
+  collection: business_documents
+  corrections_collection: corrections
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  persist_directory: data/gold/vector_store
+  top_k: 5
+  date_window_days: 14                  # +/- around the KPI movement window
+  region_dimension: region              # which dimension the corpus is scoped by, and which
+                                        # personas.*.document_scope therefore filters on
+  max_chunk_chars: 900                  # every document here is one sentence, so this never
+  chunk_overlap_chars: 120              # splits today; it exists so a real corpus survives
+  # CALIBRATED in Phase 5 against the real corpus, under the real query builder, not
+  # guessed. `py -3 scripts/calibrate_retrieval.py` regenerates this and writes the evidence
+  # to docs/retrieval_calibration.json; it exits non-zero if the separation below is lost.
+  # 140 query-document pairs, 20 production queries (every KPI x every region):
+  #   substantive (EVT) : min 0.119  p25 0.245  median 0.292  p90 0.434  max 0.605
+  #   boilerplate (INFO): min 0.081  p25 0.164  median 0.194  p90 0.304  max 0.420
+  # The draft value of 0.25 sat inside the boilerplate distribution and admitted roughly a
+  # third of it as citable — effectively inert, exactly as DATA_DICTIONARY.md section 11
+  # note 3 warned. 0.40 admits 8.6% of boilerplate scores, and the low_signal penalty below
+  # caps those at 0.210, which lands in the abstain band — so both mechanisms stay live
+  # instead of one masking the other. Deliberately NOT tuned to perfect separation, which on
+  # 7 substantive documents would be fitting noise.
+  # Read those numbers with the queries in mind: they come from region-only cells, the
+  # weakest query the system builds, where 6 of the 13 correctly-won contests clear the
+  # floor. Adding Stage 3's drill-down cell lifts a real match from 0.443 to 0.643. The
+  # strictness is deliberate — a vague question should return evidence marked "do not
+  # quote", not a confident citation.
+  min_similarity_to_cite: 0.40
+  low_signal_event_prefix: INFO         # 23 of 30 documents; must not count as strong evidence
+  low_signal_similarity_penalty: 0.5    # applied to retrieval_relevance, not to the ranking
+  collapse_duplicate_texts: true        # 28 eligible rows share only 11 distinct texts, and
+                                        # identical text scores identically, so an uncollapsed
+                                        # top-5 returns one sentence five times. Keeps the row
+                                        # closest in date to the movement, reports the rest.
+  corpus_note: >-
+    Only 7 of 30 documents are substantive (EVT001-EVT007) and all 7 fall between
+    2026-07-08 and 2026-12-13. Any as_of_date before July 2026 can retrieve nothing but
+    INFO boilerplate — that is a genuine source of low retrieval_relevance, not a bug.
+
+# -------------------------------------------------------------------------------------
+# LLM — Stage 6. Exactly one call per insight. Pricing drives Stage 9 cost telemetry.
+# -------------------------------------------------------------------------------------
+llm:
+  provider: anthropic
+  model: claude-haiku-4-5             # NOTE: no date suffix — 'claude-haiku-4-5-20251001'
+                                      # (as written in ARCHITECTURE_SPEC.md section 8) is
+                                      # rejected by the current API.
+  max_tokens: 1500
+  temperature: 0.2
+  structured_output: output_config_format   # not regex parsing of free text
+  max_calls_per_insight: 1
+  pricing:
+    # USD per million tokens. Verified 2026-08-26 against the bundled Anthropic API
+    # reference (cached 2026-06-24). Re-confirm at https://docs.claude.com before the demo.
+    input_per_mtok: 1.00
+    output_per_mtok: 5.00
+    cache_read_per_mtok: 0.10
+    verified_on: "2026-08-26"
+  alternatives:
+    claude-sonnet-5: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+    claude-opus-5:   {input_per_mtok: 5.00, output_per_mtok: 25.00}
+
+# -------------------------------------------------------------------------------------
+# TELEMETRY — Stage 9
+# -------------------------------------------------------------------------------------
+telemetry:
+  log_path: data/telemetry.jsonl
+  stages: [load_gold, security_filter, anomaly_detection, driver_analysis, retrieval,
+           confidence, narrative]
+  latency_budget_ms: {total: 5000, narrative: 3500}
+
+# -------------------------------------------------------------------------------------
+# FEEDBACK — Stage 8
+# -------------------------------------------------------------------------------------
+feedback:
+  db_path: data/feedback.db
+  prior_weights_path: data/driver_prior_weights.json
+  decay_per_incorrect: 0.05
+  min_prior_weight: 0.10

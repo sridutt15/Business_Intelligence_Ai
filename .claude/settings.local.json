@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -3 -m pip install --quiet pytest duckdb statsmodels)",
+      "Bash(py -3 -c \"import pytest,duckdb,statsmodels; print\\('pytest',pytest.__version__,'| duckdb',duckdb.__version__,'| statsmodels',statsmodels.__version__\\)\")",
+      "Bash(py -3 -m pytest tests/test_contracts.py -q)",
+      "Bash(py -3 scripts/inspect_schemas.py)",
+      "Read(//tmp/**)",
+      "Bash(py -3 -c ' *)",
+      "Bash(py -3 -m src.contracts)",
+      "Bash(py -3 -m pytest tests/ -q)",
+      "Bash(py -3 scripts/verify_defect_register.py)",
+      "Bash(py -3 -m src.ingestion.load_raw)",
+      "Bash(py -3 -m src.ingestion.validate bronze)",
+      "Bash(py -3 -m src.ingestion.clean)",
+      "Bash(py -3 -m pytest tests/test_ingestion.py -q)",
+      "Bash(py -3 scripts/build_gold_marts.py)",
+      "Bash(py -3 -m pytest tests/test_gold.py -q)",
+      "Bash(py -3 -m src.analytics.materiality 2026-08-15)",
+      "Bash(py -3 -)",
+      "Bash(py -3 -m pytest tests/test_analytics.py -q)",
+      "Bash(cp /tmp/check_calib.py ./_check_calib.py)",
+      "Bash(py -3 _check_calib.py)",
+      "Bash(py -3 _check_bands.py)",
+      "Bash(py -3 -c \"from src.contracts import load_contract; c=load_contract\\(\\); print\\('OK', len\\(c.kpis\\),'kpis,', sum\\(len\\(k.monitor_grains\\) for k in c.kpis.values\\(\\)\\),'kpi x grain pairs'\\)\")",
+      "Bash(py -3 -m pytest tests/ -q --collect-only)",
+      "Bash(py -3 -m pytest tests/ --collect-only -q)",
+      "Bash(py -3 _report4.py)",
+      "Bash(awk '/^drivers:/,/^[a-z_]+:$/' contracts/kpi_contracts.yaml)",
+      "Bash(TRANSFORMERS_NO_TF=1 USE_TF=0 py -3 -c ' *)"
+    ]
+  }
+}
